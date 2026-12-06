@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0d1720">
 <link rel="stylesheet" href="economy.css">
 <title>A primeira casa · cena interativa</title>
+<link rel="stylesheet" href="immersive.css">
 <style>
 :root{color-scheme:dark;--ink:#f4f1e7;--muted:#aab8bd;--gold:#f5ca7c;--panel:#15242c;--line:#33474a;--green:#90bdb3;--deep:#0d1720}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#20353a 0,transparent 38%),var(--deep);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit}button:focus-visible{outline:3px solid #ffd78d;outline-offset:3px}.wrap{max-width:1530px;margin:auto;padding:20px 28px 14px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px}.mark{width:39px;height:39px;border:1px solid #bea673;color:var(--gold);display:grid;place-items:center;border-radius:11px;font-size:20px;background:#17282b}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:750}.brand strong{font-size:17px;letter-spacing:.01em;display:block;line-height:1.2}.language{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#122027}.language button{border:0;background:none;padding:5px 9px;color:var(--muted);cursor:pointer;border-radius:6px;font-size:12px;font-weight:700}.language button[aria-pressed=true]{background:#324b4a;color:#fff}.intro{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:14px}.intro h1{font-family:Georgia,serif;letter-spacing:-.03em;font-weight:500;font-size:clamp(27px,3vw,40px);margin:0;line-height:1.1}.intro p{color:var(--muted);margin:6px 0 0}.tag{white-space:nowrap;font-size:11px;color:#c5dbce;border:1px solid #47665c;background:#1a332d;border-radius:30px;padding:6px 11px}
 /* Profile strip: deliberately a placeholder, not a real identity or account. */
@@ -108,7 +109,63 @@ dialog.account-panel{width:min(680px,calc(100vw - 28px));max-width:680px;max-hei
         <button class="provider" type="button" disabled aria-disabled="true"><span class="provider-mark">C</span><span class="provider-copy"><strong data-i="providerCue">Cue / agente conectado</strong><small data-i="providerPlaceholder">Interface preparada · não conectado</small></span><span class="provider-state" data-i="comingSoon">FUTURO</span></button>
         <button class="provider" type="button" disabled aria-disabled="true"><span class="provider-mark">＋</span><span class="provider-copy"><strong data-i="providerOther">Outro provedor</strong><small data-i="providerPlaceholder">Interface preparada · não conectado</small></span><span class="provider-state" data-i="comingSoon">FUTURO</span></button>
       </div><p class="access-footnote" data-i="accessFootnote">Para habilitar acesso real e proteger a experiência contra outras pessoas, ainda será necessário implementar autenticação e backend. Este protótipo não oferece controle de acesso.</p></section>
-    </div>
+</div>
+</div>
+</dialog>
+<section id="welcome-screen" aria-labelledby="welcome-title">
+  <div class="welcome-backdrop" aria-hidden="true"></div>
+  <div class="welcome-shell">
+    <header class="welcome-header">
+      <div class="welcome-brand"><span class="welcome-mark" aria-hidden="true">⌂</span><span><strong>DevTopia</strong><small data-extra-i="welcomeBrand">nVerse · primeiro mundo</small></span></div>
+      <div class="welcome-tools">
+        <div class="welcome-language" role="group" aria-label="Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <button class="welcome-login" id="welcome-login" type="button" data-extra-i="welcomeLogin">Login · planejado</button>
+      </div>
+    </header>
+    <main class="welcome-main">
+      <div class="welcome-copy">
+        <div class="welcome-eyebrow" data-extra-i="welcomeEyebrow">PRIMEIRO MUNDO · PROTÓTIPO</div>
+        <h1 class="welcome-title" id="welcome-title" data-extra-i="welcomeTitle">DevTopia começa com uma casa.</h1>
+        <p class="welcome-lede" data-extra-i="welcomeCopy">Entre na cena, caminhe pelos cômodos e descubra os pontos de uma vizinhança em construção.</p>
+        <div class="welcome-features" aria-hidden="true"><span class="welcome-feature" data-extra-i="featureOne">8 pontos para descobrir</span><span class="welcome-feature" data-extra-i="featureTwo">Economia simbólica</span><span class="welcome-feature" data-extra-i="featureThree">Mapa nFollow no computador</span></div>
+        <div class="welcome-actions"><button class="welcome-enter" id="welcome-enter" type="button"><span aria-hidden="true">↗</span><span data-extra-i="welcomeEnter">Entrar como visitante</span></button></div>
+        <p class="welcome-guest-note" data-extra-i="welcomeNote">Sem cadastro neste protótipo. Perfil, descobertas e economia ficam apenas neste navegador.</p>
+      </div>
+      <figure class="welcome-image-card"><img src="casa-exata.jpg" alt="Ilustração original da vizinhança noturna com a casa aberta mostrando seus cômodos." draggable="false"><figcaption class="welcome-image-caption"><strong data-extra-i="welcomeCaption">A primeira casa</strong><small data-extra-i="welcomeCaptionSmall">Cena interativa · 01</small></figcaption></figure>
+    </main>
+    <footer class="welcome-footer"><span>DevTopia · nVerse</span><span data-i="limits">Protótipo local no navegador · sem contas, backend ou inventário</span></footer>
+  </div>
+</section>
+<div class="world-toolbar">
+  <div class="world-brand-pill"><span aria-hidden="true">⌂</span><span data-extra-i="worldBrand">MUNDO 01 · DEVTOPIA</span></div>
+  <div class="world-actions">
+    <button class="world-button" id="world-menu-toggle" type="button" aria-expanded="false" aria-controls="world-menu"><span aria-hidden="true">☰</span><span class="world-button-label" data-extra-i="menuButton">Menu</span></button>
+    <button class="world-button" id="world-fullscreen" type="button" aria-label="Tela cheia" aria-pressed="false"><span aria-hidden="true">⛶</span><span class="world-button-label" id="world-fullscreen-label" data-extra-i="fullscreenLabel">Tela cheia</span></button>
+  </div>
+</div>
+<nav class="world-menu" id="world-menu" hidden aria-label="Atalhos do mundo">
+  <div class="world-menu-heading" data-extra-i="menuHeading">Atalhos do mundo</div>
+  <div class="world-menu-list">
+    <button class="world-menu-item" type="button" data-open-panel="dashboard"><span class="world-menu-icon" aria-hidden="true">▦</span><span data-extra-i="worldDashboard">Painel do visitante</span></button>
+    <button class="world-menu-item" type="button" data-open-panel="economy"><span class="world-menu-icon" aria-hidden="true">✧</span><span data-extra-i="worldEconomy">Economia</span></button>
+    <button class="world-menu-item" type="button" data-open-panel="inventory"><span class="world-menu-icon" aria-hidden="true">▤</span><span data-extra-i="worldInventory">Mochila</span></button>
+    <button class="world-menu-item" type="button" data-open-panel="settings"><span class="world-menu-icon" aria-hidden="true">⚙</span><span data-extra-i="worldSettings">Configurações</span></button>
+    <button class="world-menu-item" type="button" id="world-login"><span class="world-menu-icon" aria-hidden="true">⌑</span><span data-extra-i="worldLogin">Sobre o login</span></button>
+    <button class="world-menu-item" type="button" data-open-panel="access"><span class="world-menu-icon" aria-hidden="true">↪</span><span data-extra-i="worldAccess">Login / acesso</span></button>
+  </div>
+  <hr class="world-menu-rule">
+  <div class="world-menu-bottom"><span class="world-menu-language-label">Idioma</span><div class="world-language" role="group" aria-label="Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div>
+  <button class="world-menu-item world-home" id="world-home" type="button"><span class="world-menu-icon" aria-hidden="true">⌂</span><span data-extra-i="worldHome">Voltar à tela inicial</span></button>
+</nav>
+<div class="world-hint" data-extra-i="worldHint">Setas ou WASD para andar · toque/clique no chão para caminhar</div>
+<div class="world-feedback" id="world-feedback" role="status" hidden></div>
+<dialog class="login-preview" id="login-preview" aria-labelledby="login-preview-title">
+  <div class="login-preview-shell">
+    <div class="login-preview-kicker" data-extra-i="loginKicker">ACESSO · CONCEITO</div>
+    <h2 id="login-preview-title" data-extra-i="loginTitle">Login real ainda não está conectado</h2>
+    <p data-extra-i="loginCopy">Para oferecer contas seguras, o próximo passo exige um provedor de autenticação e um backend. GitHub Pages serve os arquivos do protótipo, mas não valida usuários nem protege dados de conta.</p>
+    <div class="login-preview-note" data-extra-i="loginNote">Esta demonstração não solicita nem armazena senhas. Por enquanto, entre como visitante; os dados do protótipo ficam neste navegador.</div>
+    <div class="login-preview-actions"><button class="login-guest" id="login-preview-enter" type="button" data-extra-i="loginGuest">Continuar como visitante</button><button id="login-preview-close" type="button" data-extra-i="close">Fechar</button></div>
   </div>
 </dialog>
 <script src="navigation.js"></script>
@@ -160,5 +217,6 @@ function move(dx,dy){const destination={x:pos.x+dx,y:pos.y+dy};if(CasaNav.clear(
 function tick(now){const dt=last?Math.min((now-last)/1000,.05):0;last=now;let dx=0,dy=0,moved=false;if(keys.size){dx=(keys.has('right')?1:0)-(keys.has('left')?1:0);dy=(keys.has('down')?1:0)-(keys.has('up')?1:0);const length=Math.hypot(dx,dy);if(length)moved=move(dx/length*130*dt,dy/length*130*dt)}else if(route.length){const dest=route[0];dx=dest.x-pos.x;dy=dest.y-pos.y;const distance=Math.hypot(dx,dy),amount=Math.min(distance,130*dt);if(distance>0&&amount>0)moved=move(dx/distance*amount,dy/distance*amount);if(distance<=130*dt+.01)route.shift();else if(amount>0&&!moved)route=[]}if(moved)draw();avatar.classList.toggle('walking',moved);requestAnimationFrame(tick)}
 setLang(lang);updateProfileSaveStatus();draw();updateDiscoveries();window.setInterval(updateEconomyScreen,5000);requestAnimationFrame(tick)})();
 </script>
+<script src="immersive.js"></script>
 </body>
 </html>
