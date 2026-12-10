@@ -17,6 +17,8 @@
     .shell{height:100vh!important;min-height:0!important;grid-template-rows:auto minmax(0,1fr) auto!important;overflow:hidden!important}
     .workspace{height:100%!important;min-height:0!important}
     @supports (height:100dvh){body,.shell{height:100dvh!important}}
+    .desktop-diagram{display:block!important}.mobile-diagram{display:none!important}
+    @media(max-width:640px){.desktop-diagram{display:none!important}.mobile-diagram{display:block!important}}
     .shell:fullscreen{width:100vw!important;max-width:none!important;height:100vh!important;padding:10px!important;background:#07121d}
     @supports (height:100dvh){.shell:fullscreen{height:100dvh!important}}
     .station-link{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border:1px solid #84b9be;border-radius:999px;background:#102c36;color:#c7fff5;text-decoration:none;font-size:9px;font-weight:900;white-space:nowrap}
@@ -74,6 +76,9 @@
     @media(max-width:640px){.shell{height:100dvh;min-height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}.workspace{min-height:0}}
     @media(max-width:640px){.fpv-room{height:340px;min-height:340px}.digital-status{font-size:6px}.digital-screen{font-size:7px}.screen-label{font-size:7px}.tv-copy strong,.radio-copy{font-size:7px}.tv-copy small,.digital-screen small,.channel-slots small,.browser-bar,.info-tabs span,.monitor-row{font-size:6px}.notebook-topline,.notebook-app strong{font-size:7px}.notebook-app small,.workspace-chips span{font-size:6px}.surface-strip span,.space-note{font-size:7px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+    .meeting-placeholder{justify-content:space-between;cursor:pointer}.meeting-placeholder:hover,.meeting-placeholder[aria-expanded="true"]{border-color:#9ff4e7;box-shadow:0 0 0 3px #080d19aa,0 0 18px #66e9db55,0 7px 18px #0009}.menu-launcher-label{display:flex;align-items:center;gap:8px}.menu-launcher-icon{width:20px;height:20px;display:grid;place-items:center;border:1px solid #bca5da;border-radius:6px;background:#f1e5ff17;font-size:13px;line-height:1}
+    .inapp-dialog{position:fixed;inset:0;width:min(590px,calc(100vw - 28px));max-height:min(86dvh,740px);margin:auto;padding:0;border:1px solid #796495;border-radius:18px;background:linear-gradient(145deg,#121c2c,#08111d);color:var(--ink);box-shadow:0 28px 90px #000c,0 0 35px #ac81d533;overflow:auto}.inapp-dialog::backdrop{background:#02060ddd;backdrop-filter:blur(5px)}.inapp-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:17px 18px 13px;border-bottom:1px solid #ffffff1d;background:#111b2bf2}.inapp-kicker{display:block;color:#9beee2;font-size:8px;font-weight:950;letter-spacing:.15em;text-transform:uppercase}.inapp-head h2{margin:5px 0 4px;font-size:20px;letter-spacing:-.03em}.inapp-head p{max-width:440px;margin:0;color:#afbed0;font-size:11px;line-height:1.5}.inapp-close{width:32px;height:32px;flex:none;border:1px solid #53657a;border-radius:8px;background:#1a293c;font-size:18px;line-height:1}.inapp-view[hidden],.invite-flow[hidden],.preview-card[hidden]{display:none!important}.inapp-view{padding:15px 18px 18px}.inapp-intro{margin:0 0 11px;color:#b6c7d9;font-size:10px;line-height:1.5}.inapp-choice-list{display:grid;gap:9px}.menu-choice{display:grid;grid-template-columns:36px minmax(0,1fr) 18px;align-items:center;gap:11px;width:100%;padding:13px;border:1px solid #75618d;border-radius:13px;background:linear-gradient(130deg,#261e3b,#121b2b);text-align:left}.menu-choice[data-space-mode="block"]{border-color:#467d7b;background:linear-gradient(130deg,#17353a,#121b2b)}.menu-choice:hover{border-color:#d1b3ff;transform:translateY(-1px)}.menu-choice[data-space-mode="block"]:hover{border-color:#a6f4e8}.choice-number{width:32px;height:32px;display:grid;place-items:center;border:1px solid #c9a7ec;border-radius:9px;color:#f0dcff;font-size:9px;font-weight:950}.menu-choice[data-space-mode="block"] .choice-number{border-color:#8bd9d0;color:#c8fff6}.menu-choice-copy{display:grid;gap:3px}.menu-choice-copy strong{font-size:14px;letter-spacing:.01em}.menu-choice-copy small{color:#adbed0;font-size:9px;line-height:1.45}.menu-choice-arrow{color:#e5d1ff;font-size:18px}.menu-choice[data-space-mode="block"] .menu-choice-arrow{color:#a6f4e8}.inapp-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}.directory-open{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #52677e;border-radius:8px;background:#142334;color:#d8f4f1;text-decoration:none;font-size:9px;font-weight:850}.directory-open:hover{border-color:#9feee5}.prototype-note{margin:12px 0 0;padding:9px 10px;border:1px dashed #667387;border-radius:9px;color:#c0ccda;font-size:9px;line-height:1.5}.prototype-note strong{color:#f0d89f}.builder-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.back-to-menu{padding:7px 9px;border:1px solid #52677e;border-radius:8px;background:#172638;color:#dcecff;font-size:9px;font-weight:850}.builder-heading h3{margin:0 0 4px;font-size:15px}.builder-heading p{margin:0;color:#adbed0;font-size:9px;line-height:1.5}.inapp-form{display:grid;gap:11px}.space-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.space-field{display:grid;gap:5px;color:#cbd8e7;font-size:9px;font-weight:800}.space-field.full{grid-column:1/-1}.space-field input,.space-field select{width:100%;min-height:38px;padding:8px 9px;border:1px solid #52677e;border-radius:8px;background:#0b1725;color:#f0f5ff;font-size:10px}.space-field input:focus,.space-field select:focus{outline:2px solid #c99aff;outline-offset:1px}.invite-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border:1px solid #42696d;border-radius:10px;background:#11272d}.invite-card strong,.invite-card small{display:block}.invite-card strong{font-size:10px}.invite-card small{max-width:360px;margin-top:3px;color:#b2c6cf;font-size:8px;line-height:1.45}.invite-preview-button{flex:none;padding:7px 9px;border:1px solid #72bcb5;border-radius:7px;background:#17383b;color:#d6fff7;font-size:8px;font-weight:850}.invite-flow{margin-top:-5px;padding:9px 10px;border-left:3px solid #8fe4dc;border-radius:0 8px 8px 0;background:#e0fffa0b;color:#c4d9e0;font-size:9px;line-height:1.55}.reward-set{display:grid;gap:8px;margin:0;padding:10px;border:1px solid #6d607f;border-radius:10px;background:#1b192a}.reward-set legend{padding:0 5px;color:#e2cdf8;font-size:9px;font-weight:900}.reward-option{display:flex;align-items:center;gap:8px;color:#d2ddea;font-size:9px}.reward-option input{width:15px;height:15px;accent-color:#c99aff}.reward-note{margin:0;color:#b5c0ce;font-size:8px;line-height:1.45}.primary-action{width:100%;min-height:40px;border:1px solid #bda0dd;border-radius:9px;background:linear-gradient(120deg,#483565,#214047);color:#f4edff;font-size:10px;font-weight:950;letter-spacing:.03em}.primary-action:hover{filter:brightness(1.15)}.preview-card{margin-top:12px;padding:12px;border:1px solid #8aa9a5;border-radius:11px;background:linear-gradient(135deg,#153138,#171f30)}.preview-badge{display:inline-block;padding:4px 6px;border:1px solid #84c9bd;border-radius:999px;color:#c8fff3;font-size:7px;font-weight:950;letter-spacing:.09em}.preview-card h4{margin:8px 0 4px;font-size:14px}.preview-card p{margin:0;color:#c2d2df;font-size:9px;line-height:1.5}.preview-rewards{margin-top:8px;color:#d9c5ff;font-size:8px;font-weight:800}
+    @media(max-width:640px){.inapp-dialog{width:calc(100vw - 18px);max-height:88dvh;border-radius:14px}.inapp-head{padding:13px 13px 10px}.inapp-head h2{font-size:16px}.inapp-head p{font-size:9px}.inapp-view{padding:11px 12px 14px}.menu-choice{grid-template-columns:30px minmax(0,1fr) 14px;gap:8px;padding:10px}.choice-number{width:28px;height:28px;font-size:8px}.menu-choice-copy strong{font-size:12px}.menu-choice-copy small{font-size:8px}.space-fields{grid-template-columns:1fr}.space-field.full{grid-column:auto}.invite-card{align-items:flex-start;flex-direction:column}.invite-preview-button{align-self:flex-start}.builder-top{align-items:flex-start}.prototype-note{font-size:8px}}
   </style>
 </head>
 <body>
@@ -110,10 +115,111 @@
       <div class="profile-pfp" role="img" aria-label="Profile picture placeholder">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="#edf8ff"/><path d="M7 43c1-10 7-16 17-16s16 6 17 16H7Z" fill="#edf8ff"/></svg>
       </div>
-      <div class="meeting-dock" role="group" aria-label="Meeting placeholders">
-        <button class="meeting-placeholder" type="button" data-meeting="deep" disabled aria-label="DeepMeeting placeholder; not connected">DeepMeeting</button>
-        <button class="meeting-placeholder" type="button" data-meeting="block" disabled aria-label="BlockMeeting placeholder; not connected">BlockMeeting</button>
+      <div class="meeting-dock" role="group" aria-label="In-app menu">
+        <button class="meeting-placeholder" id="inAppMenuButton" type="button" aria-haspopup="dialog" aria-controls="inAppDialog" aria-expanded="false"><span class="menu-launcher-label"><span class="menu-launcher-icon" aria-hidden="true">▦</span>IN-APP MENU</span><span aria-hidden="true">⌄</span></button>
       </div>
+      <dialog class="inapp-dialog" id="inAppDialog" aria-labelledby="inAppTitle">
+        <header class="inapp-head">
+          <div><span class="inapp-kicker">DEVTOPIAZ · IN-APP SPACES</span><h2 id="inAppTitle">Choose a space path</h2><p>See how a layered meeting, a group space, and optional add-ons could fit together.</p></div>
+          <button class="inapp-close" id="closeInApp" type="button" aria-label="Close in-app menu">×</button>
+        </header>
+        <section class="inapp-view" id="inAppMenuView">
+          <p class="inapp-intro">Visual map: group boundary, shared layers, and optional add-ons.</p>
+          <figure style="margin:0 0 10px">
+            <svg class="desktop-diagram" viewBox="0 0 640 350" role="img" aria-labelledby="spaceDiagramTitle spaceDiagramDescription" style="display:block;width:100%;height:auto;border:1px solid #40566a;border-radius:12px;background:#091523">
+              <title id="spaceDiagramTitle">Illustrative map of DeepMeeting, BlockMeeting, space templates, invitations, and optional rewards</title>
+              <desc id="spaceDiagramDescription">BlockMeeting is shown as an outer group-space container around a DeepMeeting area with three information layers. Village and Club are space templates. Invitees choose whether to join. Task and token rewards are separate optional add-ons. This placement is illustrative, not a required sequence.</desc>
+              <rect x="10" y="10" width="620" height="330" rx="18" fill="#0e1d2a" stroke="#72d8ca" stroke-width="2"/>
+              <text x="29" y="38" fill="#c9fff6" font-size="15" font-weight="900" letter-spacing="1">BLOCKMEETING · GROUP SPACE</text>
+              <text x="611" y="38" fill="#a9c9c8" font-size="11" text-anchor="end">CONTAINER</text>
+              <rect x="28" y="52" width="304" height="159" rx="14" fill="#1b1830" stroke="#a985cf" stroke-width="1.5"/>
+              <text x="44" y="76" fill="#efdfff" font-size="13" font-weight="900" letter-spacing=".7">DEEPMEETING</text>
+              <text x="159" y="76" fill="#c2b4d4" font-size="11">Shared layers</text>
+              <rect x="44" y="88" width="276" height="31" rx="7" fill="#302647" stroke="#8b70ad"/>
+              <circle cx="60" cy="103.5" r="4" fill="#d5b2ff"/><text x="74" y="108" fill="#f0e7fa" font-size="11">Shared context</text>
+              <rect x="50" y="126" width="264" height="31" rx="7" fill="#263248" stroke="#667e9b"/>
+              <circle cx="66" cy="141.5" r="4" fill="#9fd8e2"/><text x="80" y="146" fill="#e6f0f8" font-size="11">Notes / decisions</text>
+              <rect x="56" y="164" width="252" height="31" rx="7" fill="#1d3940" stroke="#568c88"/>
+              <circle cx="72" cy="179.5" r="4" fill="#9af0dc"/><text x="86" y="184" fill="#e4fff6" font-size="11">Files / references</text>
+              <rect x="348" y="52" width="282" height="77" rx="13" fill="#122633" stroke="#567b8d"/>
+              <text x="365" y="75" fill="#c8eaff" font-size="12" font-weight="900" letter-spacing=".6">SPACE TEMPLATE</text>
+              <rect x="364" y="86" width="120" height="31" rx="8" fill="#20394a" stroke="#76b0bc"/>
+              <text x="424" y="107" fill="#e5faff" font-size="13" font-weight="850" text-anchor="middle">Village</text>
+              <rect x="496" y="86" width="118" height="31" rx="8" fill="#2c2342" stroke="#9676b4"/>
+              <text x="555" y="107" fill="#f1e7ff" font-size="13" font-weight="850" text-anchor="middle">Club</text>
+              <rect x="348" y="139" width="282" height="72" rx="13" fill="#11292d" stroke="#4e938d"/>
+              <text x="365" y="162" fill="#c9fff6" font-size="12" font-weight="900" letter-spacing=".4">INVITATIONS</text>
+              <text x="365" y="182" fill="#e1f1f1" font-size="10">Each invitee chooses to join</text>
+              <text x="365" y="198" fill="#a8c9c9" font-size="9">No invite sent in this demo</text>
+              <rect x="28" y="225" width="602" height="87" rx="13" fill="#292519" stroke="#b6a064" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="45" y="249" fill="#f4e2a8" font-size="12" font-weight="900" letter-spacing=".5">OPTIONAL REWARD LAYER</text>
+              <rect x="45" y="261" width="132" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="111" y="282" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Tasks / points</text>
+              <rect x="188" y="261" width="140" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="258" y="282" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Token rewards</text>
+              <text x="612" y="282" fill="#c6bb9a" font-size="9" text-anchor="end">OFF BY DEFAULT · DEMO ONLY</text>
+              <text x="320" y="329" fill="#abb9c8" font-size="9" text-anchor="middle">Illustrative containment · not a required sequence</text>
+            </svg>
+            <svg class="mobile-diagram" viewBox="0 0 460 440" role="img" aria-labelledby="spaceDiagramTitleMobile spaceDiagramDescriptionMobile" style="display:block;width:100%;height:auto;border:1px solid #40566a;border-radius:12px;background:#091523">
+              <title id="spaceDiagramTitleMobile">Phone layout: layered meeting, group space, Village or Club templates, invitations, and optional rewards</title>
+              <desc id="spaceDiagramDescriptionMobile">A portrait infographic shows BlockMeeting as an illustrative group-space container. DeepMeeting contains shared context, notes and decisions, and files or references. Village and Club are template examples. Invitees decide whether to join. Optional task and token rewards are off by default and demonstrative only.</desc>
+              <rect x="10" y="10" width="440" height="420" rx="18" fill="#0e1d2a" stroke="#72d8ca" stroke-width="2"/>
+              <text x="28" y="37" fill="#c9fff6" font-size="16" font-weight="900" letter-spacing=".5">BLOCKMEETING · GROUP SPACE</text>
+              <text x="432" y="37" fill="#a9c9c8" font-size="10" text-anchor="end">CONTAINER</text>
+              <rect x="24" y="51" width="412" height="142" rx="14" fill="#1b1830" stroke="#a985cf" stroke-width="1.5"/>
+              <text x="40" y="75" fill="#efdfff" font-size="14" font-weight="900" letter-spacing=".5">DEEPMEETING</text>
+              <text x="184" y="75" fill="#c2b4d4" font-size="11">SHARED LAYERS</text>
+              <rect x="40" y="87" width="380" height="25" rx="7" fill="#302647" stroke="#8b70ad"/>
+              <circle cx="56" cy="99.5" r="4" fill="#d5b2ff"/><text x="71" y="104" fill="#f0e7fa" font-size="12">Shared context</text>
+              <rect x="47" y="119" width="366" height="25" rx="7" fill="#263248" stroke="#667e9b"/>
+              <circle cx="63" cy="131.5" r="4" fill="#9fd8e2"/><text x="78" y="136" fill="#e6f0f8" font-size="12">Notes / decisions</text>
+              <rect x="54" y="151" width="352" height="25" rx="7" fill="#1d3940" stroke="#568c88"/>
+              <circle cx="70" cy="163.5" r="4" fill="#9af0dc"/><text x="85" y="168" fill="#e4fff6" font-size="12">Files / references</text>
+              <rect x="24" y="205" width="194" height="84" rx="13" fill="#122633" stroke="#567b8d"/>
+              <text x="40" y="229" fill="#c8eaff" font-size="13" font-weight="900">SPACE TEMPLATES</text>
+              <rect x="38" y="241" width="78" height="32" rx="8" fill="#20394a" stroke="#76b0bc"/>
+              <text x="77" y="262" fill="#e5faff" font-size="12" font-weight="850" text-anchor="middle">Village</text>
+              <rect x="126" y="241" width="78" height="32" rx="8" fill="#2c2342" stroke="#9676b4"/>
+              <text x="165" y="262" fill="#f1e7ff" font-size="12" font-weight="850" text-anchor="middle">Club</text>
+              <rect x="230" y="205" width="206" height="84" rx="13" fill="#11292d" stroke="#4e938d"/>
+              <text x="246" y="229" fill="#c9fff6" font-size="13" font-weight="900">INVITATIONS</text>
+              <text x="246" y="251" fill="#e1f1f1" font-size="11">Invitees choose to join</text>
+              <text x="246" y="270" fill="#a8c9c9" font-size="10">Nothing sent in this demo</text>
+              <rect x="24" y="301" width="412" height="91" rx="13" fill="#292519" stroke="#b6a064" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="40" y="325" fill="#f4e2a8" font-size="12" font-weight="900" letter-spacing=".3">OPTIONAL REWARD LAYER</text>
+              <rect x="40" y="338" width="114" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="97" y="359" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Tasks / points</text>
+              <rect x="162" y="338" width="129" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="226.5" y="359" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Token rewards</text>
+              <text x="424" y="359" fill="#c6bb9a" font-size="9" text-anchor="end">OFF BY DEFAULT</text>
+              <text x="230" y="416" fill="#abb9c8" font-size="9" text-anchor="middle">Illustrative arrangement · not a required sequence</text>
+            </svg>
+            <figcaption class="diagram-caption" style="margin:6px 2px 0;color:#aebed0;font-size:8px;line-height:1.4">An illustrative arrangement, not a fixed order. Invites and rewards are not live.</figcaption>
+          </figure>
+          <div class="inapp-choice-list" role="group" aria-label="Choose a space concept">
+            <button class="menu-choice" type="button" data-space-mode="deep"><span class="choice-number" aria-hidden="true">01</span><span class="menu-choice-copy"><strong>DeepMeeting</strong><small>Start a shared, layered workspace for information beyond a direct chat.</small></span><span class="menu-choice-arrow" aria-hidden="true">→</span></button>
+            <button class="menu-choice" type="button" data-space-mode="block"><span class="choice-number" aria-hidden="true">02</span><span class="menu-choice-copy"><strong>BlockMeeting</strong><small>Configure a group space, such as a Village or Club.</small></span><span class="menu-choice-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <div class="inapp-links"><a class="directory-open" href="directory/index.html">Open the Ecosystem Directory <span aria-hidden="true">↗</span></a></div>
+          <p class="prototype-note"><strong>Visual prototype only.</strong> No real login, invitations, storage, or rewards are connected.</p>
+        </section>
+        <section class="inapp-view" id="spaceBuilderView" hidden aria-labelledby="builderTitle">
+          <div class="builder-top"><button class="back-to-menu" id="backToSpaceMenu" type="button">← Back to menu</button><span class="inapp-kicker">CONFIGURE A DEMO</span></div>
+          <div class="builder-heading"><h3 id="builderTitle">Space builder</h3><p id="builderDescription">Choose a template and see a sample configuration. Nothing will be saved.</p></div>
+          <form class="inapp-form" id="spacePreviewForm">
+            <div class="space-fields">
+              <label class="space-field"><span>Space template</span><select id="spaceType"><option value="village">Village</option><option value="club">Club</option></select></label>
+              <label class="space-field"><span>Display name (optional)</span><input id="spaceName" type="text" maxlength="48" autocomplete="off" placeholder="Demo Village"></label>
+              <label class="space-field full"><span>Visibility preset · illustrative only</span><select id="spaceScope"><option value="personal">Personal draft</option><option value="shared">Shared · invite-only concept</option><option value="public">Public showcase concept</option></select></label>
+            </div>
+            <div class="invite-card"><div><strong>Invite participants</strong><small>Preview the consent-aware flow. No contacts are collected and nothing is sent.</small></div><button class="invite-preview-button" id="invitePreviewButton" type="button" aria-expanded="false">Show flow</button></div>
+            <div class="invite-flow" id="inviteFlow" hidden aria-live="polite">1. Configure the space. 2. An invite would be sent only in a connected app. 3. Each person decides whether to join before any shared content is opened.</div>
+            <fieldset class="reward-set"><legend>Optional rewards · demo</legend><label class="reward-option"><input id="rewardTasks" type="checkbox"> Task rewards / points</label><label class="reward-option"><input id="rewardTokens" type="checkbox"> Token rewards</label><p class="reward-note">Both are off by default. These controls only change the preview; no tasks, tokens, or payouts are issued.</p></fieldset>
+            <button class="primary-action" type="submit">Build visual preview</button>
+          </form>
+          <article class="preview-card" id="spacePreview" hidden aria-live="polite"><span class="preview-badge">PREVIEW ONLY · NOT SAVED</span><h4 id="previewName">Demo Village</h4><p id="previewInfo"></p><div class="preview-rewards" id="previewRewards"></div></article>
+        </section>
+      </dialog>
       <div class="world-heading"><div class="eyebrow">VILLAGE · INTERACTIVE CONCEPT</div><h1>Devtopiaz</h1><p id="worldPrompt">Click the plaza, ZAO balloon, or left-house computer. Maps open inside the computer.</p></div>
       <div class="scene-caption" id="sceneCaption" aria-live="polite">New interpretation · original artwork preserved</div>
       <div class="screen-layer" id="screenLayer" hidden>
@@ -270,6 +376,69 @@
         const card=document.getElementById(input.dataset.opacity==='shared'?'mapShared':'mapPersonal');
         const plane=document.getElementById(input.dataset.opacity==='shared'?'worldLayerShared':'worldLayerPersonal');
         const alpha=String(Number(input.value)/100);card.style.opacity=alpha;plane.style.opacity=alpha;
+      });
+      const inAppDialog=document.getElementById('inAppDialog');
+      const inAppMenuButton=document.getElementById('inAppMenuButton');
+      const menuView=document.getElementById('inAppMenuView');
+      const builderView=document.getElementById('spaceBuilderView');
+      const spaceForm=document.getElementById('spacePreviewForm');
+      const inviteFlow=document.getElementById('inviteFlow');
+      const previewCard=document.getElementById('spacePreview');
+      let activeSpaceMode='deep';
+      const resetInApp=()=>{
+        spaceForm.reset();menuView.hidden=false;builderView.hidden=true;inviteFlow.hidden=true;previewCard.hidden=true;
+        document.getElementById('invitePreviewButton').setAttribute('aria-expanded','false');
+        document.getElementById('invitePreviewButton').textContent='Show flow';
+        inAppMenuButton.setAttribute('aria-expanded','false');
+      };
+      inAppMenuButton.addEventListener('click',()=>{
+        if(!inAppDialog.open){
+          resetInApp();
+          if(typeof inAppDialog.showModal==='function')inAppDialog.showModal();else inAppDialog.setAttribute('open','');
+          inAppMenuButton.setAttribute('aria-expanded','true');
+          document.querySelector('[data-space-mode="deep"]').focus({preventScroll:true});
+        }
+      });
+      const closeInApp=()=>{if(inAppDialog.open){resetInApp();if(typeof inAppDialog.close==='function')inAppDialog.close();else{inAppDialog.removeAttribute('open');inAppMenuButton.focus({preventScroll:true})}}};
+      document.getElementById('closeInApp').addEventListener('click',closeInApp);
+      inAppDialog.addEventListener('cancel',resetInApp);
+      inAppDialog.addEventListener('close',()=>{resetInApp();inAppMenuButton.focus({preventScroll:true})});
+      inAppDialog.addEventListener('click',event=>{if(event.target===inAppDialog)closeInApp()});
+      document.querySelectorAll('[data-space-mode]').forEach(button=>button.addEventListener('click',()=>{
+        activeSpaceMode=button.dataset.spaceMode;
+        menuView.hidden=true;builderView.hidden=false;inviteFlow.hidden=true;previewCard.hidden=true;spaceForm.reset();
+        const isBlock=activeSpaceMode==='block';
+        document.getElementById('builderTitle').textContent=isBlock?'BlockMeeting · group space':'DeepMeeting · layered workspace';
+        document.getElementById('builderDescription').textContent=isBlock?'Configure a group space such as a Village or Club. Visibility stays illustrative here.':'Explore a shared, layered workspace for information beyond a direct chat. Choose a sample template.';
+        document.getElementById('spaceType').value=isBlock?'club':'village';
+        document.getElementById('spaceType').focus({preventScroll:true});
+      }));
+      document.getElementById('backToSpaceMenu').addEventListener('click',()=>{
+        builderView.hidden=true;menuView.hidden=false;inviteFlow.hidden=true;previewCard.hidden=true;
+        document.querySelector(`[data-space-mode="${activeSpaceMode}"]`).focus({preventScroll:true});
+      });
+      document.getElementById('invitePreviewButton').addEventListener('click',event=>{
+        inviteFlow.hidden=!inviteFlow.hidden;
+        event.currentTarget.setAttribute('aria-expanded',String(!inviteFlow.hidden));
+        event.currentTarget.textContent=inviteFlow.hidden?'Show flow':'Hide flow';
+      });
+      spaceForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        const typeSelect=document.getElementById('spaceType');
+        const typeLabel=typeSelect.options[typeSelect.selectedIndex].text;
+        const typedName=document.getElementById('spaceName').value.trim();
+        const name=typedName||`Demo ${typeLabel}`;
+        const scopeSelect=document.getElementById('spaceScope');
+        const scopeLabel=scopeSelect.options[scopeSelect.selectedIndex].text;
+        const modeLabel=activeSpaceMode==='block'?'BlockMeeting':'DeepMeeting';
+        const rewards=[];
+        if(document.getElementById('rewardTasks').checked)rewards.push('task rewards / points');
+        if(document.getElementById('rewardTokens').checked)rewards.push('token rewards');
+        document.getElementById('previewName').textContent=name;
+        document.getElementById('previewInfo').textContent=`${modeLabel} · ${typeLabel} · ${scopeLabel}. Invitation, access, and saving are not connected.`;
+        document.getElementById('previewRewards').textContent=rewards.length?`Selected for display only: ${rewards.join(' + ')}.`:'No reward options selected.';
+        previewCard.hidden=false;
+        previewCard.scrollIntoView({block:'nearest'});
       });
     })();
   </script>
