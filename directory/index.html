@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121d">
+  <meta name="description" content="Protótipo visual do Diretório do Ecossistema Devtopiaz. Contém somente dados genéricos de demonstração.">
+  <link rel="icon" href="data:,">
+  <title>Diretório do Ecossistema · Devtopiaz</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07121d;--panel:#101e2d;--panel2:#132337;--ink:#edf4ff;--muted:#a9bad0;--line:#354b62;--violet:#c793ff;--aqua:#72eee5;--gold:#f2d18a;--red:#ffb4a8}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg)}
+    body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 45% -12%,#173752 0,transparent 42%),linear-gradient(160deg,#091522,#050b12 80%)}
+    button,input,select{font:inherit}
+    button{color:inherit;cursor:pointer}
+    a{color:inherit}
+    :focus-visible{outline:3px solid #f0d5ff;outline-offset:3px}
+    .page{width:min(1440px,100%);min-height:100vh;margin:0 auto;padding:14px 18px 16px;display:flex;flex-direction:column;gap:14px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:9px 14px;border:1px solid #32475b;border-radius:14px;background:#0d1b2aeb;box-shadow:0 9px 25px #0005}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:max-content}
+    .brand-mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid #6b7990;border-radius:10px;background:linear-gradient(145deg,#1a5367,#24183e);color:#c9a1ff;font-size:15px;font-weight:950}
+    .brand strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.brand small{display:block;margin-top:2px;color:var(--muted);font-size:10px}
+    .top-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    .nav-link{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid #53657a;border-radius:999px;background:#142237;color:#e8f2ff;text-decoration:none;font-size:11px;font-weight:850;white-space:nowrap}
+    .nav-link.active{border-color:#a88acb;background:#2a2140;color:#f2e7ff}
+    .nav-link.station{border-color:#84b9be;background:#102c36;color:#c7fff5}
+    main{flex:1;display:grid;align-content:start;gap:13px}
+    .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:15px 18px;border:1px solid #31475c;border-radius:18px;background:linear-gradient(145deg,#102035e8,#0b1724e8);box-shadow:0 15px 40px #0005}
+    .eyebrow{color:#9be6de;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
+    h1{margin:5px 0 4px;font-size:clamp(26px,4vw,42px);line-height:1.03;letter-spacing:-.045em}
+    .hero p{max-width:760px;margin:0;color:#b7c7da;font-size:14px}
+    .version{flex:none;padding:7px 10px;border:1px solid #795e99;border-radius:999px;background:#251c36;color:#e8d7ff;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+    .prototype-alert{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:11px;padding:12px 14px;border:1px solid #9e7b49;border-radius:13px;background:linear-gradient(100deg,#3a2d1b,#211d1a);color:#f3dfb4}
+    .alert-mark{width:29px;height:29px;display:grid;place-items:center;border:1px solid #c7a261;border-radius:9px;color:#ffdf9d;font-weight:950}
+    .prototype-alert strong{display:block;margin-bottom:2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+    .prototype-alert span{display:block;color:#e8d8b7;font-size:12px}
+    .summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .metrics{display:flex;gap:8px;flex-wrap:wrap}
+    .metric{min-width:115px;padding:8px 11px;border:1px solid #30465b;border-radius:11px;background:#101d2b;color:#aebfd2;font-size:10px}
+    .metric b{display:block;color:#f0f6ff;font-size:17px;line-height:1.2}
+    .legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#99acc1;font-size:10px}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid #54677c;border-radius:999px;background:#18273a;color:#e5eef9;font-size:10px;font-weight:800;white-space:nowrap}
+    .scope-personal{border-color:#6d67a3;background:#262340;color:#e3dcff}.scope-shared{border-color:#4d8c88;background:#163739;color:#c8fff3}.scope-public{border-color:#a1804d;background:#362d1c;color:#ffedc2}
+    .status-unverified{border-color:#6a7486;background:#202938;color:#cad3e2}.status-draft{border-color:#806a43;background:#332b1d;color:#f4ddac}.status-demo-verified{border-color:#4d8c72;background:#183329;color:#c7f6dc}
+    .filters{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(145px,1fr)) auto;gap:9px;padding:12px;border:1px solid #31475c;border-radius:14px;background:#0d1a28e8}
+    .field{display:grid;gap:4px;min-width:0}.field label{color:#94a9bf;font-size:10px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+    .field input,.field select{width:100%;min-height:41px;padding:9px 11px;border:1px solid #465a70;border-radius:9px;background:#101f30;color:#edf4ff;font-size:12px}
+    .field input::placeholder{color:#8094aa}
+    .clear-button,.action-button{align-self:end;min-height:41px;padding:9px 12px;border:1px solid #596c83;border-radius:9px;background:#18273a;color:#e8f2ff;font-size:11px;font-weight:850}
+    .action-button.primary{border-color:#a588c5;background:#302344;color:#f2e8ff}
+    .action-button:hover,.clear-button:hover,.nav-link:hover{filter:brightness(1.15)}
+    .results-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#aebfd2;font-size:11px}
+    .results-head strong{color:#eff5ff}
+    .result-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .record-card{width:100%;min-height:173px;display:flex;flex-direction:column;align-items:stretch;gap:11px;padding:14px;border:1px solid #354b62;border-radius:14px;background:linear-gradient(145deg,#142338,#0d1927);text-align:left;transition:transform .16s,border-color .16s,box-shadow .16s}
+    .record-card:hover{transform:translateY(-2px);border-color:#8b78ab;box-shadow:0 12px 25px #0005}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .category{color:#96e5dc;font-size:9px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+    .card-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid #586c83;border-radius:10px;background:#192a3e;color:#d8c1ff;font-size:10px;font-weight:950}
+    .record-card h2{margin:3px 0 4px;font-size:16px;line-height:1.2;letter-spacing:-.02em}
+    .record-card p{margin:0;color:#adbed1;font-size:12px;line-height:1.45}
+    .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:1px solid #ffffff16}
+    .badges{display:flex;gap:5px;flex-wrap:wrap}
+    .open-hint{color:#c8b2e8;font-size:10px;font-weight:800;white-space:nowrap}
+    .empty{grid-column:1/-1;padding:34px 16px;border:1px dashed #52677f;border-radius:13px;color:#b5c5d7;text-align:center}
+    .privacy-note{padding:12px 14px;border:1px solid #354b62;border-radius:12px;background:#0e1a28;color:#afbed0;font-size:11px}
+    .privacy-note strong{color:#edf4ff}
+    footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 2px 0;border-top:1px solid #263a4e;color:#9aacc0;font-size:10px}
+    footer .signature{white-space:nowrap}
+    dialog{width:min(560px,calc(100% - 24px));max-height:min(80vh,720px);padding:0;overflow:auto;border:1px solid #8f84b4;border-radius:16px;background:#101a29;color:var(--ink);box-shadow:0 25px 80px #000b}
+    dialog::backdrop{background:#02060bd1;backdrop-filter:blur(4px)}
+    .dialog-inner{padding:18px}
+    .dialog-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .dialog-top p{margin:0;color:#9be6de;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .close-dialog{width:34px;height:34px;border:1px solid #52627a;border-radius:8px;background:#1a293c;font-size:18px}
+    dialog h2{margin:0 0 7px;font-size:22px;line-height:1.15}
+    dialog p{color:#b7c7d9;font-size:13px}
+    .detail-meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+    .detail-block{margin-top:14px;padding:12px;border:1px solid #344a60;border-radius:10px;background:#0c1724}
+    .detail-block h3{margin:0 0 5px;color:#d4c1ed;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .detail-block p{margin:0;font-size:12px}
+    .related{display:flex;gap:7px;flex-wrap:wrap}
+    .related button{padding:7px 9px;border:1px solid #5b6680;border-radius:8px;background:#1b2638;color:#e9e0f5;font-size:11px}
+    .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+    .dialog-actions button{padding:8px 11px;border:1px solid #596c83;border-radius:8px;background:#18273a;font-size:11px;font-weight:800}
+    .dialog-actions .primary{border-color:#a588c5;background:#302344}
+    @media(max-width:950px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.field.search{grid-column:1/-1}.clear-button{grid-column:2;justify-self:stretch}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.page{padding:8px;gap:9px}.topbar{align-items:flex-start;padding:8px 9px}.brand{gap:7px}.brand-mark{width:31px;height:31px}.brand strong{font-size:10px}.brand small{font-size:8px}.top-links{gap:5px}.nav-link{padding:6px 8px;font-size:9px}.hero{align-items:flex-start;flex-direction:column;padding:13px}.hero p{font-size:12px}.version{font-size:9px}.prototype-alert{gap:8px;padding:10px}.prototype-alert span{font-size:11px}.metric{min-width:calc(50% - 4px);flex:1}.legend{font-size:9px}.filters{grid-template-columns:1fr 1fr;gap:7px;padding:9px}.field.search{grid-column:1/-1}.field input,.field select{min-height:40px;font-size:11px}.clear-button{grid-column:1/-1}.cards{grid-template-columns:1fr;gap:8px}.record-card{min-height:150px;padding:12px}.record-card h2{font-size:15px}.results-head{align-items:flex-start;flex-direction:column}.privacy-note{font-size:10px}footer{align-items:flex-start;flex-direction:column;font-size:9px}.dialog-inner{padding:14px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="Voltar à Vila Devtopiaz">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span><strong>Devtopiaz</strong><small>Diretório do ecossistema</small></span>
+      </a>
+      <nav class="top-links" aria-label="Navegação principal">
+        <a class="nav-link" href="../index.html">Vila</a>
+        <a class="nav-link station" href="../station/index.html">Estação</a>
+        <a class="nav-link active" href="./index.html" aria-current="page">Diretório</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div>
+          <div class="eyebrow">World · Índice navegável</div>
+          <h1 id="pageTitle">Diretório do Ecossistema</h1>
+          <p>Um mapa de entidades e relações entre agentes, bots, grupos, projetos, serviços, arquivos e versões — com escopo e estado de verificação visíveis.</p>
+        </div>
+        <span class="version">Protótipo v0.1</span>
+      </section>
+
+      <aside class="prototype-alert" aria-label="Aviso sobre o protótipo">
+        <span class="alert-mark" aria-hidden="true">!</span>
+        <div><strong>Somente demonstração · sem login ou armazenamento pessoal</strong><span>Os registros abaixo são exemplos genéricos. Esta página ainda não autentica, sincroniza nem salva dados reais. Nenhum registro privado foi incluído nesta publicação.</span></div>
+      </aside>
+
+      <section class="summary" aria-label="Resumo e legenda">
+        <div class="metrics">
+          <div class="metric"><b id="totalCount">0</b>exemplos no diretório</div>
+          <div class="metric"><b id="shownCount">0</b>resultados visíveis</div>
+          <div class="metric"><b>3</b>escopos demonstrativos</div>
+        </div>
+        <div class="legend" aria-label="Legenda de escopo">
+          <span>Escopo:</span><span class="pill scope-personal">Pessoal</span><span class="pill scope-shared">Compartilhado</span><span class="pill scope-public">Público</span>
+        </div>
+      </section>
+
+      <section class="filters" aria-label="Buscar e filtrar registros">
+        <div class="field search"><label for="searchInput">Buscar</label><input id="searchInput" type="search" placeholder="Nome, categoria, descrição ou relação…" autocomplete="off"></div>
+        <div class="field"><label for="categoryFilter">Categoria</label><select id="categoryFilter"><option value="">Todas as categorias</option></select></div>
+        <div class="field"><label for="scopeFilter">Escopo</label><select id="scopeFilter"><option value="">Todos os escopos</option><option value="Pessoal">Pessoal</option><option value="Compartilhado">Compartilhado</option><option value="Público">Público</option></select></div>
+        <div class="field"><label for="verificationFilter">Verificação</label><select id="verificationFilter"><option value="">Todos os estados</option><option value="unverified">Não verificado</option><option value="draft">Rascunho</option><option value="demo-verified">Verificado · demo</option></select></div>
+        <button class="clear-button" id="clearFilters" type="button">Limpar filtros</button>
+      </section>
+
+      <div class="results-head"><span id="resultSummary" aria-live="polite">Carregando exemplos…</span><div class="result-actions"><button class="action-button" id="loginButton" type="button">Entrar</button><button class="action-button primary" id="addRecordButton" type="button">＋ Novo registro</button></div></div>
+      <section class="cards" id="recordGrid" aria-label="Registros demonstrativos"></section>
+
+      <aside class="privacy-note"><strong>Escopo e verificação são atributos diferentes.</strong> Escopo indica quem poderia ver um registro quando houver controle de acesso. O estado “Verificado · demo” é apenas uma etiqueta ilustrativa — não comprova identidade, permissão nem conexão real.</aside>
+    </main>
+
+    <footer><span>Devtopiaz · Diretório demonstrativo v0.1 · Dados sintéticos, sem integração.</span><span class="signature">Dvl's Mojo — Copyright © 2026 | dvlsmojo@gmail.com</span></footer>
+  </div>
+
+  <dialog id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top"><p id="detailCategory">Registro demonstrativo</p><button class="close-dialog" type="button" data-close="detailDialog" aria-label="Fechar detalhes">×</button></div>
+      <h2 id="detailTitle"></h2>
+      <p id="detailDescription"></p>
+      <div class="detail-meta" id="detailMeta"></div>
+      <div class="detail-block"><h3>Tipo e verificação</h3><p id="detailVerification"></p></div>
+      <div class="detail-block"><h3>Relações demonstrativas</h3><div class="related" id="detailRelated"></div></div>
+      <div class="dialog-actions"><button type="button" data-close="detailDialog">Fechar</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="accessDialog" aria-labelledby="accessTitle">
+    <div class="dialog-inner">
+      <div class="dialog-top"><p>Próxima etapa · não conectada</p><button class="close-dialog" type="button" data-close="accessDialog" aria-label="Fechar aviso">×</button></div>
+      <h2 id="accessTitle">Login e registros pessoais</h2>
+      <p>Autenticação, controle de acesso e armazenamento persistente ainda não foram implementados. Não informe credenciais nesta demonstração. Os exemplos são fixos no código da página e não correspondem a registros reais.</p>
+      <div class="detail-block"><h3>O que esta versão faz</h3><p>Permite explorar exemplos, buscar, filtrar e abrir detalhes localmente no navegador. Recarregar restaura a lista demonstrativa; nada é sincronizado nem salvo como dado pessoal.</p></div>
+      <div class="dialog-actions"><button class="primary" type="button" data-close="accessDialog">Entendi</button></div>
+    </div>
+  </dialog>
+
+  <script>
+    const records=[
+      {id:'demo-agent-a',category:'Agentes',icon:'AG',name:'Agente de exemplo A',kind:'Agente · perfil demonstrativo',scope:'Pessoal',state:'unverified',summary:'Perfil fictício para mostrar como um agente poderia aparecer no índice.',description:'Exemplo genérico. Nenhuma memória, instrução privada ou conexão real está vinculada a este cartão.',links:['demo-relay-a','demo-project-a']},
+      {id:'demo-relay-a',category:'Bots e relays',icon:'BR',name:'Relay de demonstração',kind:'Bot · transporte ilustrativo',scope:'Compartilhado',state:'draft',summary:'Exemplo de bot/relay sem token, identificador ou destino real.',description:'Uma entrada futura poderia documentar origem, saída, permissões e estado de entrega. Aqui não há integração nem encaminhamento.',links:['demo-agent-a','demo-group-a']},
+      {id:'demo-group-a',category:'Grupos e tópicos',icon:'GT',name:'Grupo de exemplo · tópico geral',kind:'Grupo e tópico · estrutura fictícia',scope:'Compartilhado',state:'draft',summary:'Exemplo navegável para representar um grupo e um tópico sem nomes reais.',description:'A relação grupo–tópico é apenas ilustrativa. Nenhuma comunidade, grupo, conversa ou participante real foi listado.',links:['demo-relay-a','demo-project-a']},
+      {id:'demo-project-a',category:'Projetos',icon:'PR',name:'Projeto de amostra',kind:'Projeto · registro sintético',scope:'Público',state:'demo-verified',summary:'Projeto fictício usado para demonstrar relações entre tipos de registro.',description:'O selo de verificação nesta página é demonstrativo e não representa uma revisão externa nem publicação de um projeto real.',links:['demo-agent-a','demo-file-a','demo-version-a']},
+      {id:'demo-service-a',category:'Computadores e serviços',icon:'CS',name:'Workspace local fictício',kind:'Computador/serviço · exemplo',scope:'Pessoal',state:'unverified',summary:'Exemplo de ambiente sem endereço de rede, conta ou credencial.',description:'Uma futura entrada poderia mostrar proprietário, ambiente, recursos e permissões. Nenhum dispositivo ou serviço real foi conectado.',links:['demo-project-a']},
+      {id:'demo-file-a',category:'Arquivos',icon:'AR',name:'arquivo-exemplo.svg',kind:'Arquivo · nome fictício',scope:'Compartilhado',state:'draft',summary:'Nome de arquivo reservado para demonstrar a relação entre arquivo e projeto.',description:'Este arquivo é apenas um rótulo de demonstração; não existe conteúdo privado anexado ou transferido.',links:['demo-project-a','demo-version-a']},
+      {id:'demo-version-a',category:'Versões',icon:'V01',name:'Diretório v0.1 · demonstração',kind:'Versão · protótipo visual',scope:'Público',state:'demo-verified',summary:'Primeira versão navegável do próprio diretório demonstrativo.',description:'Esta versão documenta a interface visual. Login real, gestão de permissões e armazenamento persistente permanecem fora desta entrega.',links:['demo-project-a','demo-file-a']}
+    ];
+    const labels={unverified:'Não verificado',draft:'Rascunho', 'demo-verified':'Verificado · demo'};
+    const scopeClass={Pessoal:'scope-personal',Compartilhado:'scope-shared','Público':'scope-public'};
+    const stateClass={unverified:'status-unverified',draft:'status-draft','demo-verified':'status-demo-verified'};
+    const searchInput=document.getElementById('searchInput');
+    const categoryFilter=document.getElementById('categoryFilter');
+    const scopeFilter=document.getElementById('scopeFilter');
+    const verificationFilter=document.getElementById('verificationFilter');
+    const grid=document.getElementById('recordGrid');
+    const categories=[...new Set(records.map(record=>record.category))];
+    categories.forEach(category=>{const option=document.createElement('option');option.value=category;option.textContent=category;categoryFilter.append(option)});
+    document.getElementById('totalCount').textContent=records.length;
+    function filteredRecords(){
+      const query=searchInput.value.trim().toLocaleLowerCase('pt-BR');
+      return records.filter(record=>{
+        const relatedNames=record.links.map(id=>records.find(item=>item.id===id)?.name||'').join(' ');
+        const haystack=[record.name,record.category,record.kind,record.scope,labels[record.state],record.summary,record.description,relatedNames].join(' ').toLocaleLowerCase('pt-BR');
+        return (!query||haystack.includes(query))&&(!categoryFilter.value||record.category===categoryFilter.value)&&(!scopeFilter.value||record.scope===scopeFilter.value)&&(!verificationFilter.value||record.state===verificationFilter.value);
+      });
+    }
+    function cardMarkup(record){
+      return `<button class="record-card" type="button" data-open="${record.id}" aria-label="Abrir detalhes: ${record.name}"><div class="card-top"><div><span class="category">${record.category}</span><h2>${record.name}</h2><p>${record.summary}</p></div><span class="card-icon" aria-hidden="true">${record.icon}</span></div><div class="card-bottom"><span class="badges"><span class="pill ${scopeClass[record.scope]}">${record.scope}</span><span class="pill ${stateClass[record.state]}">${labels[record.state]}</span></span><span class="open-hint">Abrir detalhes →</span></div></button>`;
+    }
+    function render(){
+      const visible=filteredRecords();
+      grid.innerHTML=visible.length?visible.map(cardMarkup).join(''):'<p class="empty">Nenhum exemplo corresponde aos filtros. Altere a busca ou limpe os filtros.</p>';
+      document.getElementById('shownCount').textContent=visible.length;
+      document.getElementById('resultSummary').innerHTML=`<strong>${visible.length}</strong> de ${records.length} registros demonstrativos`;
+    }
+    function openDetails(id){
+      const record=records.find(item=>item.id===id);if(!record)return;
+      document.getElementById('detailCategory').textContent=record.category;
+      document.getElementById('detailTitle').textContent=record.name;
+      document.getElementById('detailDescription').textContent=record.description;
+      document.getElementById('detailMeta').innerHTML=`<span class="pill ${scopeClass[record.scope]}">Escopo: ${record.scope}</span><span class="pill">${record.kind}</span>`;
+      document.getElementById('detailVerification').textContent=`Estado demonstrativo: ${labels[record.state]}. Este estado não confirma identidade, autorização, funcionamento ou conexão real.`;
+      const related=document.getElementById('detailRelated');related.replaceChildren();
+      record.links.forEach(linkId=>{const linked=records.find(item=>item.id===linkId);if(!linked)return;const button=document.createElement('button');button.type='button';button.dataset.related=linked.id;button.textContent=`${linked.category}: ${linked.name}`;related.append(button)});
+      document.getElementById('detailDialog').showModal();
+    }
+    grid.addEventListener('click',event=>{const button=event.target.closest('[data-open]');if(button)openDetails(button.dataset.open)});
+    document.getElementById('detailRelated').addEventListener('click',event=>{const button=event.target.closest('[data-related]');if(button)openDetails(button.dataset.related)});
+    [searchInput,categoryFilter,scopeFilter,verificationFilter].forEach(control=>control.addEventListener(control===searchInput?'input':'change',render));
+    document.getElementById('clearFilters').addEventListener('click',()=>{searchInput.value='';categoryFilter.value='';scopeFilter.value='';verificationFilter.value='';render();searchInput.focus()});
+    const openAccessNotice=()=>document.getElementById('accessDialog').showModal();
+    document.getElementById('loginButton').addEventListener('click',openAccessNotice);
+    document.getElementById('addRecordButton').addEventListener('click',openAccessNotice);
+    document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.close).close()));
+    document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()}));
+    render();
+  </script>
+</body>
+</html>
