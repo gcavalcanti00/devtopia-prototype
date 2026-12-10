@@ -38,15 +38,22 @@
     @media(max-width:640px){.workspace::before{content:"";position:absolute;inset:-12px;z-index:0;background-image:var(--scene-backdrop);background-position:center;background-size:cover;filter:blur(14px) brightness(.42);opacity:.82;pointer-events:none}.world-art{z-index:1}}
     .base-village{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;opacity:1;border:0;box-shadow:none;user-select:none;-webkit-user-drag:none}
     .map-hotspots{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-    .map-hotspots path{pointer-events:all;cursor:pointer;fill:#a756ff;fill-opacity:.14;stroke:#d8b4ff;stroke-width:5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 8px #c57bff) drop-shadow(0 0 18px #a950ff);transition:fill-opacity .18s,stroke-width .18s,filter .18s}
-    .map-hotspots path:hover,.map-hotspots path.focused{fill-opacity:.28;stroke:#fff0ff;stroke-width:6;filter:drop-shadow(0 0 13px #efd5ff) drop-shadow(0 0 27px #a84dff)}
-    .map-hotspots path:focus-visible{stroke:#fff;stroke-width:8;outline:none}
-    .pc-hotspot{position:absolute;z-index:4;left:46.4%;top:49.7%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 9px;border:1px solid #b6fffa;border-radius:10px;background:#0d2637d9;color:#e5ffff;box-shadow:0 0 0 5px #62eff022,0 0 18px #60eee9aa;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .map-hotspots path{pointer-events:all;cursor:pointer;fill:transparent;fill-opacity:0;stroke:transparent;stroke-width:0;vector-effect:non-scaling-stroke;filter:none;transition:none}
+    .map-hotspots path:hover,.map-hotspots path.focused{fill-opacity:0;stroke:transparent;stroke-width:0;filter:none}
+    .map-hotspots path:focus-visible{stroke:#fff;stroke-width:2;filter:none;outline:none}
+    .pc-hotspot{position:absolute;z-index:4;left:46.4%;top:49.7%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 9px;border:1px solid #b6fffa;border-radius:10px;background:#0d2637d9;color:#e5ffff;box-shadow:0 3px 9px #0008;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
     .pc-glyph{width:22px;height:16px;display:inline-block;position:relative;border:2px solid #e8d8ff;border-radius:3px}.pc-glyph:before{content:"";position:absolute;left:7px;bottom:-6px;width:7px;border-top:2px solid #e8d8ff}.pc-glyph:after{content:"";position:absolute;left:4px;bottom:-8px;width:13px;border-top:2px solid #e8d8ff}
-    .pc-hotspot .pc-glyph{transform:scale(1.1)}.pc-hotspot:hover{box-shadow:0 0 0 7px #62eff044,0 0 26px #60eee9dd}.pc-hotspot span:last-child{white-space:nowrap}
+    .pc-hotspot .pc-glyph{transform:scale(1.1)}.pc-hotspot:hover{border-color:#efffff}.pc-hotspot span:last-child{white-space:nowrap}
+    .scene-hotspot{position:absolute;z-index:3;display:block;padding:0;border:0;background:transparent;color:transparent;cursor:pointer}
+    .scene-hotspot:focus-visible{outline:2px solid #eef5ff;outline-offset:2px}
+    .scene-hotspot:hover::after,.scene-hotspot:focus-visible::after{content:attr(data-label);position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);padding:3px 6px;border:1px solid #758496;border-radius:5px;background:#08131def;color:#edf4ff;font-size:8px;font-weight:800;white-space:nowrap}
+    .scene-hotspot.house{left:18%;top:39%;width:37%;height:39%}.scene-hotspot.plaza{left:56%;top:69%;width:27%;height:29%}.scene-hotspot.balloon{left:67%;top:0;width:13%;height:33%}
+    .scene-hotspot.plaza:hover::after,.scene-hotspot.plaza:focus-visible::after{top:auto;bottom:calc(100% + 4px)}
+    .world-art[data-scene="original"] .scene-hotspot{display:none}
     .world-heading{position:absolute;z-index:1;left:18px;top:16px;max-width:360px;pointer-events:none}.world-heading .eyebrow{font-size:8px;color:#a9d7d1;letter-spacing:.15em;text-transform:uppercase;font-weight:900}.world-heading h1{font-size:clamp(18px,2.4vw,27px);line-height:1.04;margin:6px 0 4px;letter-spacing:-.04em}.world-heading p{font-size:10px;color:#c0d2d0;margin:0;max-width:360px}
     .world-map-layer{position:absolute;z-index:3;width:min(230px,25%);padding:8px 10px;border:1px solid #d4a5ff;border-radius:10px;background:linear-gradient(135deg,#191b39b0,#15152db8);color:#f1e8ff;box-shadow:0 0 18px #b566ff55,inset 0 0 18px #b566ff18;pointer-events:none;transition:opacity .2s,filter .2s}
     .world-map-layer strong{display:block;font-size:8px;letter-spacing:.1em;color:#e0c4ff;margin-bottom:4px}.world-map-layer span{display:block;font-size:8px;line-height:1.35;color:#e2e9f5}.world-map-layer.shared{left:2.5%;top:56%}.world-map-layer.personal{right:2.5%;top:5%;border-color:#b8f5e9;background:linear-gradient(135deg,#102f35ac,#142637b8);box-shadow:0 0 16px #66e9db44,inset 0 0 16px #66e9db18}.world-map-layer.personal strong{color:#b4fff2}.world-map-layer.off{display:none}.world-map-layer.focused{box-shadow:0 0 25px #dda7ffb5,inset 0 0 19px #bf79ff38}
+    .world-map-layer{display:none!important}
     .scene-caption{position:absolute;left:16px;bottom:13px;z-index:1;color:#c7d6d688;font-size:8px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
     .profile-pfp{position:absolute;z-index:4;top:14px;left:14px;width:50px;height:50px;display:grid;place-items:center;overflow:hidden;border:2px solid #efffff;border-radius:50%;background:radial-gradient(circle at 32% 24%,#7cdbd4,#264779 58%,#151b37);box-shadow:0 0 0 4px #0b1729aa,0 5px 14px #0009;pointer-events:none}.profile-pfp svg{width:72%;height:72%;filter:drop-shadow(0 1px 2px #09101a99)}.world-heading{left:76px;top:14px;max-width:calc(100% - 170px)}
     .meeting-dock{position:absolute;z-index:4;right:14px;bottom:14px;display:grid;gap:8px;width:min(190px,calc(100% - 28px));pointer-events:auto}.meeting-placeholder{width:100%;min-height:46px;display:flex;align-items:center;padding:10px 13px;border:1px solid #d7c2ff;border-radius:13px;background:linear-gradient(145deg,#30234deF,#111b2beF);color:#f3eaff;box-shadow:0 0 0 3px #080d19aa,0 7px 18px #0009;font-size:11px;font-weight:900;letter-spacing:.04em;text-align:left}.meeting-placeholder[data-meeting="block"]{border-color:#a5ece0;background:linear-gradient(145deg,#183c42ef,#111b2bef);color:#e5fffb}.meeting-placeholder:disabled{opacity:.96;cursor:default;-webkit-text-fill-color:currentColor}
@@ -84,7 +91,10 @@
           <path id="targetShared" class="focused" data-map="shared" role="button" tabindex="0" aria-label="House A: open the shared map" d="M116 190 L132 148 L160 115 L193 91 L225 76 L267 87 L300 116 L327 148 L343 184 L338 215 L314 239 L273 258 L228 257 L183 246 L147 223 Z"><title>House A · Shared map</title></path>
           <path id="targetPersonal" data-map="personal" role="button" tabindex="0" aria-label="House B: open the person-specific map" d="M714 220 L721 188 L741 159 L768 135 L790 119 L814 126 L837 146 L854 172 L866 202 L859 226 L836 239 L806 249 L777 244 L747 238 L726 231 Z"><title>House B · Person-specific map</title></path>
         </svg>
-        <button class="pc-hotspot" id="pcMarker" type="button" aria-label="Open the virtual computer inside the central house" aria-expanded="false" title="Open the in-world virtual computer"><i class="pc-glyph" aria-hidden="true"></i><span>Virtual computer</span></button>
+        <button class="scene-hotspot house" id="houseHotspot" type="button" data-label="LEFT HOUSE · MAPS" aria-label="Open the maps on the computer in the left-side house" title="Open the computer and maps in the left-side house"></button>
+        <button class="scene-hotspot plaza" id="plazaHotspot" type="button" data-place="plaza" data-label="PLAZA" aria-label="Village plaza and bonfire: show the scene hotspot" title="Village plaza"></button>
+        <button class="scene-hotspot balloon" id="balloonHotspot" type="button" data-place="balloon" data-label="ZAO BALLOON" aria-label="ZAO balloon: show the scene hotspot" title="ZAO balloon"></button>
+        <button class="pc-hotspot" id="pcMarker" type="button" aria-label="Open the in-world computer and maps in the left-side house" aria-expanded="false" title="Open the maps on the house computer"><i class="pc-glyph" aria-hidden="true"></i><span>House computer · maps</span></button>
         <div class="world-map-layer shared focused" id="worldLayerShared" aria-label="Translucent shared map layer"><strong>MAP A · SHARED</strong><span>Shared map view · details provisional</span></div>
         <div class="world-map-layer personal" id="worldLayerPersonal" aria-label="Translucent person-specific map layer"><strong>MAP B · PERSON-SPECIFIC</strong><span>Individual view · details provisional</span></div>
         <div class="world-controls" aria-label="Village scene and display controls">
@@ -102,12 +112,12 @@
         <button class="meeting-placeholder" type="button" data-meeting="deep" disabled aria-label="DeepMeeting placeholder; not connected">DeepMeeting</button>
         <button class="meeting-placeholder" type="button" data-meeting="block" disabled aria-label="BlockMeeting placeholder; not connected">BlockMeeting</button>
       </div>
-      <div class="world-heading"><div class="eyebrow">VILLAGE · INTERACTIVE CONCEPT</div><h1>Devtopiaz</h1><p>The full village stays visible while two map layers sit above the original artwork.</p></div>
+      <div class="world-heading"><div class="eyebrow">VILLAGE · INTERACTIVE CONCEPT</div><h1>Devtopiaz</h1><p id="worldPrompt">Click the plaza, ZAO balloon, or left-house computer. Maps open inside the computer.</p></div>
       <div class="scene-caption" id="sceneCaption" aria-live="polite">New interpretation · original artwork preserved</div>
       <div class="screen-layer" id="screenLayer" hidden>
           <section class="holo" id="holoPanel" role="dialog" aria-modal="false" aria-labelledby="holoTitle">
           <header class="holo-head">
-            <div class="holo-title"><span class="screen-icon"><i class="pc-glyph" aria-hidden="true"></i></span><span><h2 id="holoTitle">In-world computer · map workspace</h2><p>Opened above the village layer · virtual, not a physical device</p></span></div>
+            <div class="holo-title"><span class="screen-icon"><i class="pc-glyph" aria-hidden="true"></i></span><span><h2 id="holoTitle">In-world computer · map workspace</h2><p>Opened from the left-side house · virtual, not a physical device</p></span></div>
             <span class="concept-label">Concept interface · provisional</span>
             <button class="space-switch" id="enterDigitalSpace" type="button" aria-haspopup="dialog">Enter first-person space</button>
             <button class="close-btn" id="closeHolo" type="button" aria-label="Close map workspace">×</button>
@@ -115,10 +125,10 @@
           <div class="holo-subhead"><span>Two distinct maps can remain visible together.</span><span class="provisional">MAP CONTENTS ARE PROVISIONAL</span></div>
           <div class="holo-grid">
             <aside class="rail">
-              <span class="section-label">Village map-houses</span>
+              <span class="section-label">Maps inside the computer</span>
               <button class="map-choice selected" data-select="shared" type="button"><strong>House A · Shared map</strong><small>General shared view · provisional details</small></button>
               <button class="map-choice" data-select="personal" type="button"><strong>House B · Person-specific map</strong><small>Individual view · provisional details</small></button>
-              <div class="rail-note">Both purple entry points stay active. Selecting one changes focus; it does not remove the other map.</div>
+              <div class="rail-note">Select either map here. Both remain inside the computer and can be adjusted independently.</div>
             </aside>
             <div class="maps">
               <section class="map-card shared selected" id="mapShared" aria-label="Shared map layer">
@@ -133,7 +143,7 @@
               </section>
             </div>
           </div>
-          <footer class="holo-foot"><span>The original artwork remains unchanged beneath the adjustable layers.</span><button id="doneHolo" type="button">Return to village</button></footer>
+          <footer class="holo-foot"><span>Both map layers stay inside the computer; the village artwork remains unchanged.</span><button id="doneHolo" type="button">Return to village</button></footer>
         </section>
         <section class="digital-space" id="digitalSpace" hidden role="dialog" aria-modal="false" aria-labelledby="digitalTitle">
           <header class="digital-head">
@@ -183,6 +193,7 @@
       const originalScene=document.getElementById('originalVillage');
       const alternateScene=document.getElementById('alternateVillage');
       const sceneCaption=document.getElementById('sceneCaption');
+      const worldPrompt=document.getElementById('worldPrompt');
       const sceneButtons=document.querySelectorAll('[data-scene-toggle]');
       const setScene=key=>{
         const isAlternate=key==='alternate';
@@ -190,6 +201,7 @@
         worldArt.dataset.scene=isAlternate?'alternate':'original';
         workspace.style.setProperty('--scene-backdrop',`url("${isAlternate?'assets/village-alternate.jpg':'casa-exata.jpg'}")`);
         sceneCaption.textContent=isAlternate?'New interpretation · original artwork preserved':'Original village artwork · unchanged';
+        worldPrompt.textContent=isAlternate?'Click the plaza, ZAO balloon, or left-house computer. Maps open inside the computer.':'Original village artwork · unchanged. Open the house computer to view the maps.';
         sceneButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneToggle===key)));
       };
       sceneButtons.forEach(button=>button.addEventListener('click',()=>setScene(button.dataset.sceneToggle)));
@@ -222,6 +234,10 @@
         document.querySelectorAll('.world-map-layer').forEach(el=>el.classList.toggle('focused',el.id===(key==='shared'?'worldLayerShared':'worldLayerPersonal')));
       };
       pc.addEventListener('click',show);
+      document.getElementById('houseHotspot').addEventListener('click',show);
+      document.querySelectorAll('[data-place]').forEach(el=>el.addEventListener('click',()=>{
+        sceneCaption.textContent=el.dataset.place==='plaza'?'Village plaza · clickable scene placeholder':'ZAO balloon · clickable scene landmark';
+      }));
       document.getElementById('closeHolo').addEventListener('click',hide);
       document.getElementById('doneHolo').addEventListener('click',hide);
       document.getElementById('enterDigitalSpace').addEventListener('click',openDigitalSpace);
