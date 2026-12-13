@@ -1,0 +1,88 @@
+{
+  "template_version": "1.0",
+  "profile_name": "",
+  "compatibility": {
+    "target_platforms": [],
+    "tested": false,
+    "notes": ""
+  },
+  "instructions": {
+    "shared_rules": [],
+    "platform_overrides": [],
+    "precedence": [],
+    "version": ""
+  },
+  "knowledge_rag": [
+    {
+      "name": "",
+      "source_type": "",
+      "source_reference": "",
+      "provenance": "",
+      "use_boundary": "",
+      "sharing_scope": "",
+      "version": ""
+    }
+  ],
+  "skills": [
+    {
+      "name": "",
+      "source_reference": "",
+      "version": "",
+      "dependencies": [],
+      "required_permissions": [],
+      "tested": false
+    }
+  ],
+  "mcps": [
+    {
+      "name": "",
+      "endpoint_or_command_reference": "",
+      "credential_reference": "",
+      "requested_scopes": [],
+      "connection_status": "unknown",
+      "tested": false
+    }
+  ],
+  "connectors": [
+    {
+      "platform": "Telegram",
+      "connection_status": "unknown",
+      "feed_scope": {
+        "mode": "unconfigured",
+        "selected_sources": [],
+        "configured_during": "unknown"
+      }
+    },
+    {
+      "platform": "WhatsApp",
+      "connection_status": "unknown",
+      "feed_scope": {
+        "mode": "unconfigured",
+        "selected_sources": [],
+        "configured_during": "unknown"
+      }
+    },
+    {
+      "platform": "Discord",
+      "connection_status": "unknown",
+      "feed_scope": {
+        "mode": "unconfigured",
+        "selected_sources": [],
+        "configured_during": "unknown"
+      }
+    }
+  ],
+  "controls": {
+    "permissions": "unconfigured",
+    "retention": "unconfigured",
+    "export": "unconfigured",
+    "sync": "unconfigured",
+    "audit": "unconfigured"
+  },
+  "secrets": {
+    "included": false,
+    "storage_guidance": "Do not put passwords, tokens, or private keys in this template. Use a separately authorized secure credential store."
+  },
+  "version_history": [],
+  "copyright_footer": "---\nDvl's Mojo — Copyright © 2026 | dvlsmojo@gmail.com"
+}
