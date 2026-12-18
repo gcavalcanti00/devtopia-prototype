@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07121d">
+  <link rel="icon" href="data:,">
+  <title>Devtopiaz — Developing the pseudo-utopia.</title>
+  <style>
+    :root{color-scheme:dark;--ink:#edf4ff;--muted:#a9bad0;--edge:#354b62;--panel:#101e2d;--violet:#c793ff;--aqua:#72eee5;--shadow:#02070dcc}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#07121d}
+    body{min-height:100vh;background:radial-gradient(ellipse at 45% -10%,#173752 0,transparent 48%),linear-gradient(160deg,#091522,#050b12 80%)}
+    button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #f0d5ff;outline-offset:3px}
+    html,body{height:100%;min-height:0!important;overflow:hidden!important}
+    body{height:100vh!important;min-height:0!important}
+    .shell{height:100vh!important;min-height:0!important;grid-template-rows:auto minmax(0,1fr) auto!important;overflow:hidden!important}
+    .workspace{height:100%!important;min-height:0!important}
+    @supports (height:100dvh){body,.shell{height:100dvh!important}}
+    .desktop-diagram{display:block!important}.mobile-diagram{display:none!important}
+    @media(max-width:640px){.desktop-diagram{display:none!important}.mobile-diagram{display:block!important}}
+    .shell:fullscreen{width:100vw!important;max-width:none!important;height:100vh!important;padding:10px!important;background:#07121d}
+    @supports (height:100dvh){.shell:fullscreen{height:100dvh!important}}
+    .station-link{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border:1px solid #84b9be;border-radius:999px;background:#102c36;color:#c7fff5;text-decoration:none;font-size:9px;font-weight:900;white-space:nowrap}
+    .directory-link{border-color:#a98bd0;background:#2c2140;color:#efe2ff}
+    .world-controls{position:absolute;z-index:8;top:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:52%;pointer-events:auto}
+    .scene-switch{display:flex;gap:4px}
+    .scene-option,.fullscreen-toggle{display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;border:1px solid #6e8297;border-radius:8px;background:#0b1724e8;color:#e8f2ff;font-size:8px;font-weight:900;white-space:nowrap;box-shadow:0 4px 12px #0008}
+    .scene-option[aria-pressed="true"]{border-color:#c99aff;background:#2d2146;color:#f4eaff;box-shadow:0 0 0 1px #c99aff66,0 0 13px #b36cff44}
+    .world-art[data-scene="alternate"] .pc-hotspot{display:none!important}
+    .base-village[hidden]{display:none!important}
+    .scene-caption{max-width:48%;padding:4px 7px;border:1px solid #526b77aa;border-radius:7px;background:#081522c9;color:#d7e5ed}
+    @media(max-width:640px){.station-link{padding:5px 7px;font-size:7px}.world-controls{top:58px;right:7px;max-width:62%;gap:4px}.scene-switch{gap:3px}.scene-option,.fullscreen-toggle{padding:4px 6px;font-size:6px}}
+    .shell{max-width:1680px;min-height:100vh;margin:auto;padding:14px 18px 10px;display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+    .topbar{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 14px;border:1px solid #32475b;border-radius:13px;background:#0d1b2aeb;box-shadow:0 9px 25px #0005}
+    .brand{display:flex;align-items:center;gap:11px}.brand-mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid #6b7990;border-radius:10px;background:linear-gradient(145deg,#1a5367,#24183e);color:#c9a1ff;font-weight:950;font-size:15px;box-shadow:inset 0 0 12px #8ff9ff22}.brand strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+    .crumb{font-size:9px;color:#b8c8dc;letter-spacing:.07em;text-transform:uppercase}.crumb span{color:#70859a;padding:0 7px}
+    .top-note{padding:6px 9px;border:1px solid #815aa0;border-radius:999px;background:#281c38;color:#e8d5ff;font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .workspace{position:relative;min-height:min(790px,calc(100vh - 132px));overflow:hidden;border:1px solid #31475c;border-radius:18px;background:#09131f;box-shadow:0 20px 55px #0007}
+    .world-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,calc((100vh - 148px)*1.7777778));aspect-ratio:16/9;max-height:100%;overflow:visible}
+    @media(max-width:640px){.workspace::before{content:"";position:absolute;inset:-12px;z-index:0;background-image:var(--scene-backdrop);background-position:center;background-size:cover;filter:blur(14px) brightness(.42);opacity:.82;pointer-events:none}.world-art{z-index:1}}
+    .base-village{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;opacity:1;border:0;box-shadow:none;user-select:none;-webkit-user-drag:none}
+    .map-hotspots{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+    .map-hotspots path{pointer-events:all;cursor:pointer;fill:transparent;fill-opacity:0;stroke:transparent;stroke-width:0;vector-effect:non-scaling-stroke;filter:none;transition:none}
+    .map-hotspots path:hover,.map-hotspots path.focused{fill-opacity:0;stroke:transparent;stroke-width:0;filter:none}
+    .map-hotspots path:focus-visible{stroke:#fff;stroke-width:2;filter:none;outline:none}
+    .pc-hotspot{position:absolute;z-index:4;left:46.4%;top:49.7%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 9px;border:1px solid #b6fffa;border-radius:10px;background:#0d2637d9;color:#e5ffff;box-shadow:0 3px 9px #0008;font-size:8px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+    .pc-glyph{width:22px;height:16px;display:inline-block;position:relative;border:2px solid #e8d8ff;border-radius:3px}.pc-glyph:before{content:"";position:absolute;left:7px;bottom:-6px;width:7px;border-top:2px solid #e8d8ff}.pc-glyph:after{content:"";position:absolute;left:4px;bottom:-8px;width:13px;border-top:2px solid #e8d8ff}
+    .pc-hotspot .pc-glyph{transform:scale(1.1)}.pc-hotspot:hover{border-color:#efffff}.pc-hotspot span:last-child{white-space:nowrap}
+    .scene-hotspot{position:absolute;z-index:3;display:block;padding:0;border:0;background:transparent;color:transparent;cursor:pointer}
+    .scene-hotspot:focus-visible{outline:2px solid #eef5ff;outline-offset:2px}
+    .scene-hotspot:hover::after,.scene-hotspot:focus-visible::after{content:attr(data-label);position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);padding:3px 6px;border:1px solid #758496;border-radius:5px;background:#08131def;color:#edf4ff;font-size:8px;font-weight:800;white-space:nowrap}
+    .scene-hotspot.house{left:18%;top:39%;width:37%;height:39%}.scene-hotspot.plaza{left:56%;top:69%;width:27%;height:29%}.scene-hotspot.balloon{left:67%;top:0;width:13%;height:33%}
+    .scene-hotspot.plaza:hover::after,.scene-hotspot.plaza:focus-visible::after{top:auto;bottom:calc(100% + 4px)}
+    .world-art[data-scene="original"] .scene-hotspot{display:none}
+    .world-heading{position:absolute;z-index:1;left:18px;top:16px;max-width:360px;pointer-events:none}.world-heading .eyebrow{font-size:8px;color:#a9d7d1;letter-spacing:.15em;text-transform:uppercase;font-weight:900}.world-heading h1{font-size:clamp(18px,2.4vw,27px);line-height:1.04;margin:6px 0 4px;letter-spacing:-.04em}.world-heading p{font-size:10px;color:#c0d2d0;margin:0;max-width:360px}
+    .world-map-layer{position:absolute;z-index:3;width:min(230px,25%);padding:8px 10px;border:1px solid #d4a5ff;border-radius:10px;background:linear-gradient(135deg,#191b39b0,#15152db8);color:#f1e8ff;box-shadow:0 0 18px #b566ff55,inset 0 0 18px #b566ff18;pointer-events:none;transition:opacity .2s,filter .2s}
+    .world-map-layer strong{display:block;font-size:8px;letter-spacing:.1em;color:#e0c4ff;margin-bottom:4px}.world-map-layer span{display:block;font-size:8px;line-height:1.35;color:#e2e9f5}.world-map-layer.shared{left:2.5%;top:56%}.world-map-layer.personal{right:2.5%;top:5%;border-color:#b8f5e9;background:linear-gradient(135deg,#102f35ac,#142637b8);box-shadow:0 0 16px #66e9db44,inset 0 0 16px #66e9db18}.world-map-layer.personal strong{color:#b4fff2}.world-map-layer.off{display:none}.world-map-layer.focused{box-shadow:0 0 25px #dda7ffb5,inset 0 0 19px #bf79ff38}
+    .world-map-layer{display:none!important}
+    .scene-caption{position:absolute;left:16px;bottom:13px;z-index:1;color:#c7d6d688;font-size:8px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;pointer-events:none}
+    .profile-pfp{position:absolute;z-index:4;top:14px;left:14px;width:50px;height:50px;display:grid;place-items:center;overflow:hidden;border:2px solid #efffff;border-radius:50%;background:radial-gradient(circle at 32% 24%,#7cdbd4,#264779 58%,#151b37);box-shadow:0 0 0 4px #0b1729aa,0 5px 14px #0009;pointer-events:none}.profile-pfp svg{width:72%;height:72%;filter:drop-shadow(0 1px 2px #09101a99)}.world-heading{left:76px;top:14px;max-width:calc(100% - 170px)}
+    .meeting-dock{position:absolute;z-index:4;right:14px;bottom:14px;display:grid;gap:8px;width:min(190px,calc(100% - 28px));pointer-events:auto}.meeting-placeholder{width:100%;min-height:46px;display:flex;align-items:center;padding:10px 13px;border:1px solid #d7c2ff;border-radius:13px;background:linear-gradient(145deg,#30234deF,#111b2beF);color:#f3eaff;box-shadow:0 0 0 3px #080d19aa,0 7px 18px #0009;font-size:11px;font-weight:900;letter-spacing:.04em;text-align:left}.meeting-placeholder[data-meeting="block"]{border-color:#a5ece0;background:linear-gradient(145deg,#183c42ef,#111b2bef);color:#e5fffb}.meeting-placeholder:disabled{opacity:.96;cursor:default;-webkit-text-fill-color:currentColor}
+    .space-switch{padding:7px 10px;border:1px solid #a98bd0;border-radius:8px;background:linear-gradient(135deg,#33224b,#182238);color:#f0e5ff;font-size:8px;font-weight:900;letter-spacing:.04em;white-space:nowrap}.digital-space{pointer-events:auto;display:flex;flex-direction:column;width:min(1220px,100%);max-height:100%;margin:auto;overflow:auto;border:1px solid #8f84b4;border-radius:18px;background:linear-gradient(145deg,#101a2bf2,#080f1af5);box-shadow:0 0 0 1px #080c17,0 0 50px #ad7bff48,0 22px 60px #000b;backdrop-filter:blur(6px)}.digital-space[hidden],.holo[hidden]{display:none!important}.digital-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-bottom:1px solid #ffffff20;background:#101a2bee}.digital-title .eyebrow{font-size:8px;color:#9beee2;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.digital-title h2{margin:4px 0;font-size:17px;letter-spacing:-.02em}.digital-title p{margin:0;color:#afbed0;font-size:9px}.space-actions{display:flex;align-items:center;gap:7px}.space-action{padding:7px 10px;border:1px solid #596b83;border-radius:8px;background:#17273a;color:#e8f2ff;font-size:8px;font-weight:850;white-space:nowrap}.space-action.primary{border-color:#9c7fc4;background:#34234d;color:#f4eaff}.digital-status{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-bottom:1px solid #ffffff16;color:#a7b9d0;font-size:7px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}.digital-status span:last-child{color:#e8cd93;text-align:right}.digital-content{display:grid;gap:9px;padding:11px}.fpv-room{position:relative;isolation:isolate;min-height:300px;height:clamp(300px,48vh,470px);overflow:hidden;border:1px solid #50637c;border-radius:14px;background:radial-gradient(ellipse at 50% 20%,#294363 0,#16263e 45%,#09121f 100%);perspective:1100px}.fpv-room:after{content:"";position:absolute;z-index:8;inset:0;pointer-events:none;background:linear-gradient(90deg,#03081022,transparent 20% 80%,#03081022),linear-gradient(0deg,#02070d44,transparent 36%)}.room-back{position:absolute;z-index:0;left:13%;right:13%;top:7%;height:62%;border:1px solid #91acc555;background:linear-gradient(160deg,#203551,#17243b 65%,#111c30);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);box-shadow:inset 0 0 55px #89d9ed17}.room-left{position:absolute;z-index:0;left:0;top:7%;width:20%;height:66%;background:linear-gradient(125deg,#17253b,#0d1726);clip-path:polygon(0 0,100% 13%,100% 100%,0 83%);border-right:1px solid #8da8c355}.room-right{position:absolute;z-index:0;right:0;top:7%;width:20%;height:66%;background:linear-gradient(235deg,#17253b,#0d1726);clip-path:polygon(0 13%,100% 0,100% 83%,0 100%);border-left:1px solid #8da8c355}.room-floor{position:absolute;z-index:1;left:0;right:0;bottom:0;height:42%;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);background:linear-gradient(180deg,#1d3047,#0c1727 85%);transform:perspective(650px) rotateX(5deg);transform-origin:center bottom}.room-floor:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11%,#85b9d812 11.1% 11.3%),repeating-linear-gradient(0deg,transparent 0 23%,#85b9d812 23.2% 23.4%)}.circuit-lines{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}.circuit-lines path{fill:none;stroke:#68eee0;stroke-width:2;stroke-dasharray:4 8;stroke-linecap:round;opacity:.55;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px #63e9df)}.digital-screen{position:absolute;z-index:3;padding:8px;border:1px solid #8bdedc88;border-radius:9px;background:linear-gradient(145deg,#07121fea,#102039f2);box-shadow:0 0 0 2px #06101c88,0 0 16px #59d9d344,inset 0 0 16px #76d9e40e;color:#e9f4ff;font-size:8px}.screen-tv{left:18%;top:13%;width:28%;height:29%}.screen-radio{right:18%;top:13%;width:25%;height:24%;border-color:#d6a5ff88;box-shadow:0 0 0 2px #06101c88,0 0 16px #b375ed33,inset 0 0 16px #c49ae90e}.screen-internet{left:19%;top:48%;width:25%;height:24%}.screen-monitor{right:18%;top:45%;width:28%;height:27%;border-color:#9fc4f088}.screen-label{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:6px;font-size:7px;font-weight:950;letter-spacing:.1em;color:#b9fff2;text-transform:uppercase}.screen-radio .screen-label{color:#e4c7ff}.screen-monitor .screen-label{color:#c9ddff}.tv-preview{display:flex;align-items:center;gap:7px;min-height:38px;padding:5px;border:1px solid #5c718b66;border-radius:6px;background:linear-gradient(120deg,#1c3150,#111c2c)}.tv-image{width:38%;height:31px;border-radius:4px;background:linear-gradient(145deg,#446b8b 0 28%,#a47a66 29% 47%,#243a5b 48% 67%,#597d84 68%);box-shadow:inset 0 0 12px #050c19}.tv-copy strong,.tv-copy small{display:block}.tv-copy strong{font-size:8px}.tv-copy small{margin-top:3px;color:#aebed0;font-size:6px}.channel-slots{display:flex;gap:4px;align-items:center;margin-top:5px}.channel-slots i{width:20px;height:3px;border-radius:3px;background:#9d81cf}.channel-slots i:nth-child(2){background:#6ed8cf}.channel-slots i:nth-child(3){background:#e3bf78}.channel-slots small{margin-left:auto;color:#e7c982;font-size:6px}.radio-wave{height:24px;display:flex;align-items:center;gap:3px;padding:0 7px;border-radius:5px;background:#1a2034}.radio-wave i{width:3px;height:var(--bar,10px);border-radius:3px;background:linear-gradient(#e4beff,#8a7ad6);opacity:.9}.radio-copy{margin-top:5px;font-size:8px;font-weight:850}.digital-screen small{display:block;margin-top:3px;color:#aebdd0;font-size:6px}.browser-bar{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #5c718b77;border-radius:5px;background:#0a1422;color:#9ccfcf;font-size:6px}.browser-bar:before{content:"⌕";font-size:10px;color:#a7fff3}.info-tabs{display:flex;gap:4px;margin-top:6px}.info-tabs span{padding:3px 5px;border:1px solid #546c8666;border-radius:4px;background:#dfefff0d;font-size:6px;color:#d7e8f5}.monitor-list{display:grid;gap:4px;margin-top:4px}.monitor-row{display:flex;justify-content:space-between;gap:6px;padding:4px 5px;border-radius:4px;background:#e7f3ff09;color:#c8d7e7;font-size:6px}.monitor-row b{color:#e8c983;font-weight:850}.mini-drone{position:absolute;z-index:5;left:50%;top:34%;width:78px;height:44px;transform:translateX(-50%);filter:drop-shadow(0 0 9px #79ebe0aa)}.drone-body{position:absolute;left:29px;top:15px;width:22px;height:13px;border:1px solid #e5fffa;border-radius:7px;background:linear-gradient(135deg,#82ddd4,#31547a)}.drone-arm{position:absolute;left:8px;top:20px;width:62px;height:3px;border-radius:3px;background:#9cece5;transform:rotate(-10deg)}.drone-arm:before,.drone-arm:after{content:"";position:absolute;top:-6px;width:15px;height:15px;border:1px solid #c4fffa;border-radius:50%;background:#1d3344aa;box-shadow:0 0 6px #72eee5}.drone-arm:before{left:-5px}.drone-arm:after{right:-5px}.drone-light{position:absolute;left:37px;top:19px;width:5px;height:5px;border-radius:50%;background:#fff0ae;box-shadow:0 0 7px #ffe58a}.gadget-hub{position:absolute;z-index:4;left:7%;top:43%;width:48px;height:50px;padding-top:18px;border:1px solid #8ce4dc88;border-radius:9px;background:linear-gradient(145deg,#172b41,#0b1523);box-shadow:0 0 14px #58ded744;color:#bcefe9;text-align:center;font-size:6px;font-weight:900;letter-spacing:.06em}.gadget-hub:before{content:"";position:absolute;left:17px;top:6px;width:12px;height:12px;border:2px solid #aff9ec;border-radius:4px;box-shadow:0 0 8px #62e8dc}.desk{position:absolute;z-index:4;left:31%;bottom:7%;width:44%;height:21%;clip-path:polygon(8% 0,92% 0,100% 66%,0 66%);background:linear-gradient(100deg,#453d4d,#27394c 48%,#182638);filter:drop-shadow(0 8px 10px #0009)}.notebook{position:absolute;z-index:6;left:53%;bottom:13%;width:37%;transform:translateX(-50%);filter:drop-shadow(0 5px 9px #000b)}.notebook-display{min-height:84px;padding:7px;border:3px solid #b2c6db;border-bottom-width:5px;border-radius:8px 8px 3px 3px;background:linear-gradient(145deg,#14233a,#07111e);box-shadow:0 0 0 1px #53d8cf66,inset 0 0 18px #63d9d51a}.notebook-topline{display:flex;justify-content:space-between;gap:5px;padding-bottom:5px;border-bottom:1px solid #ffffff24;color:#d3fff8;font-size:6px;font-weight:950;letter-spacing:.09em}.notebook-apps{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}.notebook-app{padding:5px;border:1px solid #7189a355;border-radius:5px;background:#dcecff0b}.notebook-app strong,.notebook-app small{display:block}.notebook-app strong{font-size:6px;color:#e4d2ff}.notebook-app small{margin-top:2px;color:#adbdce;font-size:5px}.workspace-chips{display:flex;gap:3px;margin-top:4px}.workspace-chips span{padding:2px 3px;border:1px solid #5b778766;border-radius:3px;color:#c8dfe6;font-size:5px}.notebook-base{width:112%;height:9px;margin-left:-6%;border:1px solid #c2d0df;border-radius:0 0 7px 7px;background:linear-gradient(90deg,#73879a,#d3deea 50%,#75889d)}.surface-strip{display:flex;flex-wrap:wrap;gap:5px}.surface-strip span{padding:5px 7px;border:1px solid #496078;border-radius:999px;background:#101c2b;color:#cbd8e7;font-size:7px;font-weight:800;letter-spacing:.03em}.space-note{margin:0;color:#aebed0;font-size:7px;line-height:1.35}
+    .digital-screen{font-size:9px}.screen-label{font-size:8px}.tv-copy strong,.radio-copy{font-size:9px}.tv-copy small,.digital-screen small{font-size:7px}.channel-slots small,.browser-bar,.info-tabs span,.monitor-row{font-size:7px}.notebook-topline,.notebook-app strong{font-size:7px}.notebook-app small,.workspace-chips span{font-size:6px}.surface-strip span,.space-note{font-size:8px}
+    .screen-layer{position:absolute;z-index:5;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;pointer-events:none}.screen-layer[hidden]{display:none!important}
+    .holo{pointer-events:auto;width:min(900px,66%);max-height:68%;margin:0;overflow:auto;border:1px solid #c99affaa;border-radius:16px;background:linear-gradient(145deg,#111a2bdc,#101828df);box-shadow:0 0 0 1px #241b39,0 0 38px #b874ff4d,0 18px 48px #0008;backdrop-filter:blur(2px)}
+    .holo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid #ffffff20;background:#161f30d9}.holo-title{display:flex;align-items:center;gap:10px}.screen-icon{width:32px;height:27px;display:grid;place-items:center;border:1px solid #cfadff;border-radius:6px;color:#e7d5ff;background:#34234e;box-shadow:0 0 12px #b77cff66}.holo-title h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;margin:0}.holo-title p{font-size:8px;color:#aebed1;margin:3px 0 0}.concept-label{font-size:7px;color:#d5b7ff;border:1px solid #765d91;border-radius:999px;padding:5px 7px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;white-space:nowrap}.close-btn{width:29px;height:29px;border:1px solid #52627a;border-radius:7px;background:#1a293c;font-size:16px;line-height:1;flex:none}
+    .holo-subhead{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:8px 14px;border-bottom:1px solid #ffffff15;color:#b5c4d8;font-size:8px}.provisional{color:#f5dda2;font-weight:850;letter-spacing:.04em;text-align:right}
+    .holo-grid{display:grid;grid-template-columns:155px minmax(0,1fr);gap:10px;padding:11px}.rail,.map-card{border:1px solid #4d6077;border-radius:10px;background:#111f30bd;box-shadow:inset 0 1px #ffffff0d}.rail{padding:9px}.section-label{display:block;font-size:7px;color:#91a8c1;font-weight:900;letter-spacing:.11em;text-transform:uppercase;margin:0 0 7px}.map-choice{display:block;width:100%;margin:6px 0;padding:8px;border:1px solid #43536a;border-radius:8px;background:#18283a;text-align:left}.map-choice.selected{border-color:#cc9eff;box-shadow:0 0 0 1px #c998ff66,0 0 13px #b36cff33;background:#29233c}.map-choice strong{display:block;font-size:9px}.map-choice small{display:block;margin-top:3px;color:#9eb0c6;font-size:7px;line-height:1.35}.rail-note{margin:9px 0 0;padding:7px;border:1px dashed #8f79a6;border-radius:7px;color:#c9bfd7;font-size:7px;line-height:1.4}
+    .maps{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.map-card{padding:9px;position:relative;overflow:hidden;transition:opacity .15s,border-color .15s,box-shadow .15s}.map-card.layer-off{border-style:dashed;background:#111a28bb}.map-card.selected{border-color:#c99aff;box-shadow:inset 0 0 0 1px #bd85f777,0 0 18px #b074ed29}.map-card.shared{background:linear-gradient(145deg,#202b3bd0,#131f2cc8)}.map-card.personal{background:linear-gradient(145deg,#183139c9,#141f2fc9)}.map-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:7px}.map-head h3{font-size:9px;margin:0;line-height:1.2}.map-head p{font-size:7px;color:#a5b6c9;margin:3px 0 0}.layer-tag{font-size:6px;border:1px solid #727f97;border-radius:999px;padding:4px 5px;color:#d0d8e6;white-space:nowrap}.generic-layers{display:grid;gap:5px;min-height:85px;align-content:start}.generic-layer{min-height:22px;display:flex;align-items:center;gap:7px;padding:5px 6px;border:1px solid #91a5ba55;border-radius:6px;background:#dfe9f018;color:#e1eafa;font-size:7px;font-weight:750}.generic-layer:before{content:"";width:6px;height:6px;flex:0 0 6px;border:2px solid #ddbcff;border-radius:50%;background:#6c4b91;box-shadow:0 0 7px #d5a4ff}.personal .generic-layer:before{border-color:#9ff4e7;background:#276e70;box-shadow:0 0 7px #6eefe6}.opacity-row{display:flex;align-items:center;gap:6px;margin:8px 0 0;padding-top:7px;border-top:1px solid #ffffff19;color:#a8b9ce;font-size:7px}.opacity-row input[type=range]{width:70px;accent-color:#c99aff}.opacity-row output{min-width:26px;color:#ead8ff;font-weight:850}.visibility{margin-left:auto;display:flex;align-items:center;gap:3px;color:#b1c3d5;font-size:7px;white-space:nowrap}.visibility input{accent-color:#c99aff}
+    .holo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid #ffffff1b;background:#101a29;color:#a9bad0;font-size:7px}.holo-foot button{padding:6px 8px;border:1px solid #6f598a;border-radius:6px;background:#291e3a;color:#eadcff;font-size:7px;font-weight:850;white-space:nowrap}
+    .footer{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#9baec2;font-size:9px}.tagline{color:#ead8ff;font-weight:750}.signature{white-space:nowrap;color:#9dabc0}
+    @media(max-width:900px){.workspace{min-height:calc(100vh - 112px)}.world-art{width:min(100%,calc(100vh * 1.7777778))}.holo{width:min(820px,78%);max-height:70%}.world-map-layer{width:min(205px,28%)} }
+    @media(max-width:640px){.shell{padding:7px;gap:7px}.topbar{min-height:48px;flex-wrap:wrap;padding:7px 9px}.crumb{display:none}.brand-mark{width:31px;height:31px}.brand strong{font-size:10px}.brand small{font-size:8px}.top-note{font-size:7px;padding:5px 7px}.workspace{min-height:calc(100dvh - 105px);border-radius:12px}.world-art{width:100%;height:auto;max-height:none;aspect-ratio:16/9}.world-heading{left:9px;top:8px;max-width:47%}.world-heading .eyebrow{font-size:6px}.world-heading h1{font-size:14px;margin:4px 0}.world-heading p{font-size:7px;line-height:1.25}.scene-caption{left:8px;bottom:7px;font-size:6px;max-width:50%}.world-map-layer{width:min(175px,43%);padding:5px 6px}.world-map-layer.shared{left:2%;top:61%}.world-map-layer.personal{right:2%;top:4%}.world-map-layer strong,.world-map-layer span{font-size:6px}.pc-hotspot{font-size:6px;padding:5px 6px;gap:3px}.pc-hotspot .pc-glyph{transform:scale(.85)}.screen-layer{align-items:flex-end;justify-content:center;padding:0}.holo{width:calc(100% - 10px);max-width:620px;max-height:64%;margin:0 5px 5px;border-radius:12px}.holo-head{padding:8px 9px}.holo-title{gap:7px}.screen-icon{width:26px;height:23px}.holo-title h2{font-size:9px}.holo-title p{font-size:7px}.concept-label{display:none}.close-btn{width:26px;height:26px}.holo-subhead{align-items:flex-start;flex-direction:column;padding:6px 9px;font-size:7px}.provisional{text-align:left}.holo-grid{grid-template-columns:1fr;gap:6px;padding:6px}.rail{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px}.rail .section-label,.rail-note{grid-column:1/-1}.map-choice{margin:0;padding:6px}.map-choice strong{font-size:7px}.map-choice small{font-size:6px}.maps{grid-template-columns:1fr 1fr;gap:5px}.map-card{padding:6px}.map-head{display:block}.map-head h3{font-size:7px}.map-head p{font-size:6px}.layer-tag{display:inline-block;margin-top:4px;font-size:5px;padding:3px 4px}.generic-layers{min-height:53px;gap:3px}.generic-layer{min-height:16px;padding:3px 4px;font-size:6px}.opacity-row{gap:3px;margin-top:5px;padding-top:5px;font-size:6px}.opacity-row input[type=range]{width:48px}.opacity-row output{min-width:20px}.visibility{font-size:6px}.visibility input{width:12px;height:12px}.holo-foot{padding:6px 8px;font-size:6px}.holo-foot button{padding:5px 6px;font-size:6px}.footer{align-items:flex-start;flex-direction:column;font-size:8px}.signature{white-space:normal}}
+    @media(max-width:640px){.profile-pfp{top:9px;left:9px;width:40px;height:40px}.world-heading{left:58px;top:9px;max-width:calc(100% - 126px)}.meeting-dock{right:8px;bottom:8px;width:142px;gap:6px}.meeting-placeholder{min-height:39px;padding:8px 10px;font-size:9px}.scene-caption{max-width:34%}.space-switch{padding:6px 7px;font-size:7px}.digital-space{width:100%;max-height:100%;border-radius:11px}.digital-head{align-items:flex-start;padding:8px}.digital-title h2{font-size:13px}.digital-title p{font-size:7px}.digital-title .eyebrow{font-size:6px}.space-actions{flex-direction:column;align-items:stretch;gap:4px}.space-action{padding:5px 7px;font-size:7px}.digital-status{padding:6px 8px;font-size:5px}.digital-content{gap:6px;padding:6px}.fpv-room{height:300px;min-height:300px}.screen-tv{left:7%;top:11%;width:36%;height:27%;padding:5px}.screen-radio{right:7%;top:11%;width:34%;height:25%;padding:5px}.screen-internet{left:7%;top:45%;width:34%;height:25%;padding:5px}.screen-monitor{right:7%;top:45%;width:34%;height:27%;padding:5px}.screen-label{font-size:6px;margin-bottom:4px}.mini-drone{top:36%;width:60px;transform:translateX(-50%) scale(.78)}.gadget-hub{left:3%;top:34%;transform:scale(.8);transform-origin:left top}.desk{left:31%;bottom:8%;width:42%;height:18%}.notebook{left:51%;bottom:12%;width:39%}.notebook-display{min-height:70px;padding:5px}.notebook-apps{gap:3px;margin-top:4px}.notebook-app{padding:3px}.digital-screen small{font-size:5px}.tv-copy strong{font-size:6px}.tv-copy small{font-size:5px}.digital-screen{font-size:6px}.surface-strip{gap:3px}.surface-strip span{padding:4px 5px;font-size:6px}.space-note{font-size:6px}}
+    @media(max-width:640px){.shell{height:100dvh;min-height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}.workspace{min-height:0}}
+    @media(max-width:640px){.fpv-room{height:340px;min-height:340px}.digital-status{font-size:6px}.digital-screen{font-size:7px}.screen-label{font-size:7px}.tv-copy strong,.radio-copy{font-size:7px}.tv-copy small,.digital-screen small,.channel-slots small,.browser-bar,.info-tabs span,.monitor-row{font-size:6px}.notebook-topline,.notebook-app strong{font-size:7px}.notebook-app small,.workspace-chips span{font-size:6px}.surface-strip span,.space-note{font-size:7px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+    .meeting-placeholder{justify-content:space-between;cursor:pointer}.meeting-placeholder:hover,.meeting-placeholder[aria-expanded="true"]{border-color:#9ff4e7;box-shadow:0 0 0 3px #080d19aa,0 0 18px #66e9db55,0 7px 18px #0009}.menu-launcher-label{display:flex;align-items:center;gap:8px}.menu-launcher-icon{width:20px;height:20px;display:grid;place-items:center;border:1px solid #bca5da;border-radius:6px;background:#f1e5ff17;font-size:13px;line-height:1}
+    .inapp-dialog{position:fixed;inset:0;width:min(590px,calc(100vw - 28px));max-height:min(86dvh,740px);margin:auto;padding:0;border:1px solid #796495;border-radius:18px;background:linear-gradient(145deg,#121c2c,#08111d);color:var(--ink);box-shadow:0 28px 90px #000c,0 0 35px #ac81d533;overflow:auto}.inapp-dialog::backdrop{background:#02060ddd;backdrop-filter:blur(5px)}.inapp-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:17px 18px 13px;border-bottom:1px solid #ffffff1d;background:#111b2bf2}.inapp-kicker{display:block;color:#9beee2;font-size:8px;font-weight:950;letter-spacing:.15em;text-transform:uppercase}.inapp-head h2{margin:5px 0 4px;font-size:20px;letter-spacing:-.03em}.inapp-head p{max-width:440px;margin:0;color:#afbed0;font-size:11px;line-height:1.5}.inapp-close{width:32px;height:32px;flex:none;border:1px solid #53657a;border-radius:8px;background:#1a293c;font-size:18px;line-height:1}.inapp-view[hidden],.invite-flow[hidden],.preview-card[hidden]{display:none!important}.inapp-view{padding:15px 18px 18px}.inapp-intro{margin:0 0 11px;color:#b6c7d9;font-size:10px;line-height:1.5}.inapp-choice-list{display:grid;gap:9px}.menu-choice{display:grid;grid-template-columns:36px minmax(0,1fr) 18px;align-items:center;gap:11px;width:100%;padding:13px;border:1px solid #75618d;border-radius:13px;background:linear-gradient(130deg,#261e3b,#121b2b);text-align:left}.menu-choice[data-space-mode="block"]{border-color:#467d7b;background:linear-gradient(130deg,#17353a,#121b2b)}.menu-choice:hover{border-color:#d1b3ff;transform:translateY(-1px)}.menu-choice[data-space-mode="block"]:hover{border-color:#a6f4e8}.choice-number{width:32px;height:32px;display:grid;place-items:center;border:1px solid #c9a7ec;border-radius:9px;color:#f0dcff;font-size:9px;font-weight:950}.menu-choice[data-space-mode="block"] .choice-number{border-color:#8bd9d0;color:#c8fff6}.menu-choice-copy{display:grid;gap:3px}.menu-choice-copy strong{font-size:14px;letter-spacing:.01em}.menu-choice-copy small{color:#adbed0;font-size:9px;line-height:1.45}.menu-choice-arrow{color:#e5d1ff;font-size:18px}.menu-choice[data-space-mode="block"] .menu-choice-arrow{color:#a6f4e8}.inapp-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}.directory-open{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #52677e;border-radius:8px;background:#142334;color:#d8f4f1;text-decoration:none;font-size:9px;font-weight:850}.directory-open:hover{border-color:#9feee5}.prototype-note{margin:12px 0 0;padding:9px 10px;border:1px dashed #667387;border-radius:9px;color:#c0ccda;font-size:9px;line-height:1.5}.prototype-note strong{color:#f0d89f}.builder-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.back-to-menu{padding:7px 9px;border:1px solid #52677e;border-radius:8px;background:#172638;color:#dcecff;font-size:9px;font-weight:850}.builder-heading h3{margin:0 0 4px;font-size:15px}.builder-heading p{margin:0;color:#adbed0;font-size:9px;line-height:1.5}.inapp-form{display:grid;gap:11px}.space-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.space-field{display:grid;gap:5px;color:#cbd8e7;font-size:9px;font-weight:800}.space-field.full{grid-column:1/-1}.space-field input,.space-field select{width:100%;min-height:38px;padding:8px 9px;border:1px solid #52677e;border-radius:8px;background:#0b1725;color:#f0f5ff;font-size:10px}.space-field input:focus,.space-field select:focus{outline:2px solid #c99aff;outline-offset:1px}.invite-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border:1px solid #42696d;border-radius:10px;background:#11272d}.invite-card strong,.invite-card small{display:block}.invite-card strong{font-size:10px}.invite-card small{max-width:360px;margin-top:3px;color:#b2c6cf;font-size:8px;line-height:1.45}.invite-preview-button{flex:none;padding:7px 9px;border:1px solid #72bcb5;border-radius:7px;background:#17383b;color:#d6fff7;font-size:8px;font-weight:850}.invite-flow{margin-top:-5px;padding:9px 10px;border-left:3px solid #8fe4dc;border-radius:0 8px 8px 0;background:#e0fffa0b;color:#c4d9e0;font-size:9px;line-height:1.55}.reward-set{display:grid;gap:8px;margin:0;padding:10px;border:1px solid #6d607f;border-radius:10px;background:#1b192a}.reward-set legend{padding:0 5px;color:#e2cdf8;font-size:9px;font-weight:900}.reward-option{display:flex;align-items:center;gap:8px;color:#d2ddea;font-size:9px}.reward-option input{width:15px;height:15px;accent-color:#c99aff}.reward-note{margin:0;color:#b5c0ce;font-size:8px;line-height:1.45}.primary-action{width:100%;min-height:40px;border:1px solid #bda0dd;border-radius:9px;background:linear-gradient(120deg,#483565,#214047);color:#f4edff;font-size:10px;font-weight:950;letter-spacing:.03em}.primary-action:hover{filter:brightness(1.15)}.preview-card{margin-top:12px;padding:12px;border:1px solid #8aa9a5;border-radius:11px;background:linear-gradient(135deg,#153138,#171f30)}.preview-badge{display:inline-block;padding:4px 6px;border:1px solid #84c9bd;border-radius:999px;color:#c8fff3;font-size:7px;font-weight:950;letter-spacing:.09em}.preview-card h4{margin:8px 0 4px;font-size:14px}.preview-card p{margin:0;color:#c2d2df;font-size:9px;line-height:1.5}.preview-rewards{margin-top:8px;color:#d9c5ff;font-size:8px;font-weight:800}
+    @media(max-width:640px){.inapp-dialog{width:calc(100vw - 18px);max-height:88dvh;border-radius:14px}.inapp-head{padding:13px 13px 10px}.inapp-head h2{font-size:16px}.inapp-head p{font-size:9px}.inapp-view{padding:11px 12px 14px}.menu-choice{grid-template-columns:30px minmax(0,1fr) 14px;gap:8px;padding:10px}.choice-number{width:28px;height:28px;font-size:8px}.menu-choice-copy strong{font-size:12px}.menu-choice-copy small{font-size:8px}.space-fields{grid-template-columns:1fr}.space-field.full{grid-column:auto}.invite-card{align-items:flex-start;flex-direction:column}.invite-preview-button{align-self:flex-start}.builder-top{align-items:flex-start}.prototype-note{font-size:8px}}
+    .peter-npc{position:absolute;z-index:6;left:32%;top:34%;transform:translate(-50%,-50%);width:4%;height:9%;display:block;border-radius:50%;background:transparent;text-decoration:none;cursor:pointer}.peter-npc:hover{background:#9ff4e70b}.peter-npc:focus-visible{outline:2px solid #d8fff9;outline-offset:2px}.world-art[data-scene="original"] .peter-npc{display:none!important}@media(max-width:640px){.peter-npc{left:32%;top:34%;width:8%;height:15%}}
+
+    /* GamerPrise journey guide: clear stage names, keyboard-accessible map stops, and responsive reading order. */
+    .peter-npc{position:absolute;z-index:7;left:32%;top:34%;transform:translate(-50%,-50%);width:4%;height:9%;display:block;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+    .peter-npc:hover{background:#9ff4e70b}
+    .peter-npc:focus-visible{outline:3px solid #d8fff9;outline-offset:3px}
+    .peter-npc-label{position:absolute;left:calc(100% + 6px);top:-9px;display:inline-flex;align-items:center;width:max-content;max-width:150px;padding:5px 7px;border:1px solid #a5ece0;border-radius:8px;background:#0a2024ed;color:#e7fffa;font-size:clamp(7px,.75vw,10px);font-weight:900;letter-spacing:.02em;line-height:1.2;white-space:nowrap;box-shadow:0 3px 12px #0009;pointer-events:none}
+    .world-art[data-scene="original"] .peter-npc{display:none!important}
+    .map-stop{position:absolute;z-index:6;transform:translate(-50%,-50%);width:clamp(22px,3.7%,50px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;color:transparent;cursor:pointer}
+    .map-stop::after{content:"";position:absolute;inset:-3px;border:2px solid #d6fff4;border-radius:50%;box-shadow:0 0 12px #55f3d6aa;opacity:0;transition:opacity .15s ease;pointer-events:none}
+    .map-stop:hover::after,.map-stop:focus-visible::after,.map-stop.is-target::after{opacity:1}
+    .map-stop:focus-visible{outline:none}
+    .map-stop.is-target::after{border-color:#ffe18c;box-shadow:0 0 0 5px #ffe18c44,0 0 22px #ffce54cc;animation:journey-stop-pulse 1s ease-in-out 3}
+    .world-art[data-scene="original"] .map-stop{display:none!important}
+    @keyframes journey-stop-pulse{50%{transform:scale(1.18)}}
+    .journey-guide{width:min(980px,calc(100vw - 28px));max-width:none;max-height:min(90dvh,860px);margin:auto;padding:0;overflow:hidden;border:1px solid #5a7489;border-radius:20px;background:linear-gradient(150deg,#122638,#091522 72%);color:#edf4ff;box-shadow:0 25px 80px #000b}
+    .journey-guide[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+    .journey-guide::backdrop{background:#02070dcf;backdrop-filter:blur(4px)}
+    .journey-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:20px 22px 15px;border-bottom:1px solid #34495d;background:#0d1b2a}
+    .journey-eyebrow{margin:0 0 6px;color:#8fe9dc;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .journey-head h2{margin:0;font-size:clamp(21px,2.4vw,30px);line-height:1.12;letter-spacing:-.025em}
+    .journey-intro{max-width:740px;margin:8px 0 0;color:#d1deea;font-size:14px;line-height:1.45}
+    .journey-mobile-cue{display:none;margin:5px 0 0;color:#a8e8dc;font-size:11px;font-weight:800;line-height:1.35}
+    .journey-close{flex:0 0 auto;min-height:40px;padding:8px 12px;border:1px solid #647a8d;border-radius:9px;background:#13283a;color:#eff7ff;font-size:12px;font-weight:800}
+    .journey-close:hover{background:#213c50}
+    .journey-body{min-height:0;overflow:auto;padding:17px 22px 19px;overscroll-behavior:contain}
+    .journey-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:none}
+    .journey-stage{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:10px;min-width:0;padding:12px;border:1px solid #354b61;border-radius:13px;background:#0e1c2a}
+    .journey-stage.is-selected{border-color:#f1cf79;box-shadow:0 0 0 1px #f1cf7944}
+    .journey-stage-number{display:grid;place-items:center;width:38px;height:38px;border:1px solid #64d8cc;border-radius:11px;background:#123339;color:#d3fff8;font-size:16px;font-weight:950}
+    .journey-stage-copy{min-width:0}
+    .journey-stage h3{margin:0 0 5px;color:#fff;font-size:15px;line-height:1.2}
+    .journey-stage h3:focus{outline:2px solid #f1cf79;outline-offset:3px;border-radius:2px}
+    .journey-stage p{margin:0;color:#c6d5e2;font-size:12px;line-height:1.4}
+    .journey-location{margin-top:6px!important;color:#a8e8dc!important}
+    .journey-location strong{color:#d8fff6}
+    .locate-stop{margin-top:8px;min-height:32px;padding:6px 9px;border:1px solid #547989;border-radius:8px;background:#102833;color:#d7fff8;font-size:11px;font-weight:850}
+    .locate-stop:hover{border-color:#a5ece0;background:#173d43}
+    .journey-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px 15px;border-top:1px solid #34495d;background:#0a1723}
+    .journey-foot p{margin:0;color:#adbed0;font-size:11px;line-height:1.4}
+    .journey-foot a{flex:0 0 auto;color:#d8c3ff;font-size:12px;font-weight:850;text-decoration:underline;text-underline-offset:3px}
+    .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    @media(max-width:680px){
+      .peter-npc{left:32%;top:34%;width:8%;height:15%}
+      .peter-npc-label{left:calc(100% + 3px);top:-5px;padding:3px 5px;font-size:7px}
+      .map-stop{width:clamp(21px,5.5%,30px)}
+      .journey-guide{width:calc(100vw - 18px);max-height:92dvh;border-radius:15px}
+      .journey-head{gap:10px;padding:14px 13px 11px}
+      .journey-eyebrow{font-size:9px}
+      .journey-head h2{font-size:19px}
+      .journey-intro{margin-top:6px;font-size:13px;line-height:1.4}
+      .journey-mobile-cue{display:block}
+      .journey-close{min-height:36px;padding:7px 9px;font-size:11px}
+      .journey-body{padding:11px 12px 13px}
+      .journey-stages{grid-template-columns:1fr;gap:8px}
+      .journey-stage{grid-template-columns:34px minmax(0,1fr);gap:9px;padding:10px}
+      .journey-stage-number{width:32px;height:32px;border-radius:9px;font-size:14px}
+      .journey-stage h3{font-size:14px}
+      .journey-stage p{font-size:12px}
+      .locate-stop{min-height:34px;font-size:11px}
+      .journey-foot{align-items:flex-start;flex-direction:column;gap:8px;padding:10px 13px 12px}
+      .journey-foot p{font-size:10px}
+      .journey-foot a{font-size:12px}
+    }
+    @media(prefers-reduced-motion:reduce){.map-stop::after{transition:none}.map-stop.is-target::after{animation:none}}
+
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span><strong>Devtopiaz</strong><small>Village · in-world workspace</small></span></div>
+      <nav class="crumb" aria-label="Location">World<span>/</span>Village<span>/</span>House<span>/</span>Virtual computer</nav>
+      <a class="station-link" href="station/index.html" aria-label="Open the DevTopiaz station concept">Station</a>
+      <a class="station-link directory-link" href="directory/index.html" aria-label="Abrir o Diretório do Ecossistema">Diretório</a>
+      <span class="top-note">Illustrative interface · provisional layers</span>
+    </header>
+    <main class="workspace" aria-label="Village scene with an in-world computer and adjustable map layers">
+      <div class="world-art" id="worldArt">
+        <img class="base-village" id="originalVillage" src="casa-exata.jpg" alt="Original village artwork, shown unchanged and fully visible" draggable="false" hidden>
+        <img class="base-village" id="alternateVillage" src="assets/village-integrated-scene-review-v4-final.png" alt="Devtopiaz village illustration with a connected six-stop GamerPrise journey: 1 onboarding players at the southwest entrance; 2 developing skills with no-code or low-code tools; 3 creating digital assets; 4 finding an audience at the plaza; 5 evaluating progress with a chart; and 6 supporting a founder toward startup opportunities. Peter remains beside Block Meeting, and two future-AI placeholders remain at the fountain plaza." draggable="false">
+        <svg class="map-hotspots" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-label="Two clickable map-house entry points">
+          <path id="targetShared" class="focused" data-map="shared" role="button" tabindex="0" aria-label="House A: open the shared map" d="M116 190 L132 148 L160 115 L193 91 L225 76 L267 87 L300 116 L327 148 L343 184 L338 215 L314 239 L273 258 L228 257 L183 246 L147 223 Z"><title>House A · Shared map</title></path>
+          <path id="targetPersonal" data-map="personal" role="button" tabindex="0" aria-label="House B: open the person-specific map" d="M714 220 L721 188 L741 159 L768 135 L790 119 L814 126 L837 146 L854 172 L866 202 L859 226 L836 239 L806 249 L777 244 L747 238 L726 231 Z"><title>House B · Person-specific map</title></path>
+        </svg>
+        <button class="scene-hotspot house" id="houseHotspot" type="button" data-label="LEFT HOUSE · MAPS" aria-label="Open the maps on the computer in the left-side house" title="Open the computer and maps in the left-side house"></button>
+        <button class="scene-hotspot plaza" id="plazaHotspot" type="button" data-place="plaza" data-label="PLAZA" aria-label="Village plaza and bonfire: show the scene hotspot" title="Village plaza"></button>
+        <button class="scene-hotspot balloon" id="balloonHotspot" type="button" data-place="balloon" data-label="ZAO BALLOON" aria-label="ZAO balloon: show the scene hotspot" title="ZAO balloon"></button>
+        <button class="pc-hotspot" id="pcMarker" type="button" aria-label="Open the in-world computer and maps in the left-side house" aria-expanded="false" title="Open the maps on the house computer"><i class="pc-glyph" aria-hidden="true"></i><span>House computer · maps</span></button>
+        <button class="peter-npc" id="peterNpcLink" type="button" aria-haspopup="dialog" aria-controls="gamerpriseGuide" aria-label="Peter, next to BlockMeeting. Open the six-stage GamerPrise journey guide" title="Open the GamerPrise journey guide"><span class="peter-npc-label" aria-hidden="true">Peter · journey guide</span></button>
+        <button class="map-stop" type="button" data-stop="1" style="left:12.9%;top:88%" aria-label="GamerPrise stop 1 of 6 — Onboard game players — southwest entrance. Open the journey guide"></button>
+        <button class="map-stop" type="button" data-stop="2" style="left:41%;top:72.3%" aria-label="GamerPrise stop 2 of 6 — Build skills with no-code or low-code tools — tool marker on the left route. Open the journey guide"></button>
+        <button class="map-stop" type="button" data-stop="3" style="left:50.2%;top:79.9%" aria-label="GamerPrise stop 3 of 6 — Build digital assets — tablet marker near the lower center. Open the journey guide"></button>
+        <button class="map-stop" type="button" data-stop="4" style="left:64.4%;top:62%" aria-label="GamerPrise stop 4 of 6 — Find the audience — upper edge of the plaza. Open the journey guide"></button>
+        <button class="map-stop" type="button" data-stop="5" style="left:75.1%;top:72.6%" aria-label="GamerPrise stop 5 of 6 — Assess progress — chart marker on the lower-right plaza edge. Open the journey guide"></button>
+        <button class="map-stop" type="button" data-stop="6" style="left:51.3%;top:43.6%" aria-label="GamerPrise stop 6 of 6 — Empower the founder — upper-center crossing by the bridge. Open the journey guide"></button>
+        <div class="world-map-layer shared focused" id="worldLayerShared" aria-label="Translucent shared map layer"><strong>MAP A · SHARED</strong><span>Shared map view · details provisional</span></div>
+        <div class="world-map-layer personal" id="worldLayerPersonal" aria-label="Translucent person-specific map layer"><strong>MAP B · PERSON-SPECIFIC</strong><span>Individual view · details provisional</span></div>
+        <div class="world-controls" aria-label="Village scene and display controls">
+          <div class="scene-switch" role="group" aria-label="Select village scene">
+            <button class="scene-option" type="button" data-scene-toggle="original" aria-pressed="false">Original</button>
+            <button class="scene-option" type="button" data-scene-toggle="alternate" aria-pressed="true">New interpretation</button>
+          </div>
+          <button class="fullscreen-toggle" id="fullscreenButton" type="button" aria-pressed="false">Full screen</button>
+        </div>
+      </div>
+      <div class="profile-pfp" role="img" aria-label="Profile picture placeholder">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="#edf8ff"/><path d="M7 43c1-10 7-16 17-16s16 6 17 16H7Z" fill="#edf8ff"/></svg>
+      </div>
+      <div class="meeting-dock" role="group" aria-label="In-app menu">
+        <button class="meeting-placeholder" id="inAppMenuButton" type="button" aria-haspopup="dialog" aria-controls="inAppDialog" aria-expanded="false"><span class="menu-launcher-label"><span class="menu-launcher-icon" aria-hidden="true">▦</span>IN-APP MENU</span><span aria-hidden="true">⌄</span></button>
+      </div>
+      <dialog class="inapp-dialog" id="inAppDialog" aria-labelledby="inAppTitle">
+        <header class="inapp-head">
+          <div><span class="inapp-kicker">DEVTOPIAZ · IN-APP SPACES</span><h2 id="inAppTitle">Choose a space path</h2><p>See how a layered meeting, a group space, and optional add-ons could fit together.</p></div>
+          <button class="inapp-close" id="closeInApp" type="button" aria-label="Close in-app menu">×</button>
+        </header>
+        <section class="inapp-view" id="inAppMenuView">
+          <p class="inapp-intro">Visual map: group boundary, shared layers, and optional add-ons.</p>
+          <figure style="margin:0 0 10px">
+            <svg class="desktop-diagram" viewBox="0 0 640 350" role="img" aria-labelledby="spaceDiagramTitle spaceDiagramDescription" style="display:block;width:100%;height:auto;border:1px solid #40566a;border-radius:12px;background:#091523">
+              <title id="spaceDiagramTitle">Illustrative map of DeepMeeting, BlockMeeting, space templates, invitations, and optional rewards</title>
+              <desc id="spaceDiagramDescription">BlockMeeting is shown as an outer group-space container around a DeepMeeting area with three information layers. Village and Club are space templates. Invitees choose whether to join. Task and token rewards are separate optional add-ons. This placement is illustrative, not a required sequence.</desc>
+              <rect x="10" y="10" width="620" height="330" rx="18" fill="#0e1d2a" stroke="#72d8ca" stroke-width="2"/>
+              <text x="29" y="38" fill="#c9fff6" font-size="15" font-weight="900" letter-spacing="1">BLOCKMEETING · GROUP SPACE</text>
+              <text x="611" y="38" fill="#a9c9c8" font-size="11" text-anchor="end">CONTAINER</text>
+              <rect x="28" y="52" width="304" height="159" rx="14" fill="#1b1830" stroke="#a985cf" stroke-width="1.5"/>
+              <text x="44" y="76" fill="#efdfff" font-size="13" font-weight="900" letter-spacing=".7">DEEPMEETING</text>
+              <text x="159" y="76" fill="#c2b4d4" font-size="11">Shared layers</text>
+              <rect x="44" y="88" width="276" height="31" rx="7" fill="#302647" stroke="#8b70ad"/>
+              <circle cx="60" cy="103.5" r="4" fill="#d5b2ff"/><text x="74" y="108" fill="#f0e7fa" font-size="11">Shared context</text>
+              <rect x="50" y="126" width="264" height="31" rx="7" fill="#263248" stroke="#667e9b"/>
+              <circle cx="66" cy="141.5" r="4" fill="#9fd8e2"/><text x="80" y="146" fill="#e6f0f8" font-size="11">Notes / decisions</text>
+              <rect x="56" y="164" width="252" height="31" rx="7" fill="#1d3940" stroke="#568c88"/>
+              <circle cx="72" cy="179.5" r="4" fill="#9af0dc"/><text x="86" y="184" fill="#e4fff6" font-size="11">Files / references</text>
+              <rect x="348" y="52" width="282" height="77" rx="13" fill="#122633" stroke="#567b8d"/>
+              <text x="365" y="75" fill="#c8eaff" font-size="12" font-weight="900" letter-spacing=".6">SPACE TEMPLATE</text>
+              <rect x="364" y="86" width="120" height="31" rx="8" fill="#20394a" stroke="#76b0bc"/>
+              <text x="424" y="107" fill="#e5faff" font-size="13" font-weight="850" text-anchor="middle">Village</text>
+              <rect x="496" y="86" width="118" height="31" rx="8" fill="#2c2342" stroke="#9676b4"/>
+              <text x="555" y="107" fill="#f1e7ff" font-size="13" font-weight="850" text-anchor="middle">Club</text>
+              <rect x="348" y="139" width="282" height="72" rx="13" fill="#11292d" stroke="#4e938d"/>
+              <text x="365" y="162" fill="#c9fff6" font-size="12" font-weight="900" letter-spacing=".4">INVITATIONS</text>
+              <text x="365" y="182" fill="#e1f1f1" font-size="10">Each invitee chooses to join</text>
+              <text x="365" y="198" fill="#a8c9c9" font-size="9">No invite sent in this demo</text>
+              <rect x="28" y="225" width="602" height="87" rx="13" fill="#292519" stroke="#b6a064" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="45" y="249" fill="#f4e2a8" font-size="12" font-weight="900" letter-spacing=".5">OPTIONAL REWARD LAYER</text>
+              <rect x="45" y="261" width="132" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="111" y="282" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Tasks / points</text>
+              <rect x="188" y="261" width="140" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="258" y="282" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Token rewards</text>
+              <text x="612" y="282" fill="#c6bb9a" font-size="9" text-anchor="end">OFF BY DEFAULT · DEMO ONLY</text>
+              <text x="320" y="329" fill="#abb9c8" font-size="9" text-anchor="middle">Illustrative containment · not a required sequence</text>
+            </svg>
+            <svg class="mobile-diagram" viewBox="0 0 460 440" role="img" aria-labelledby="spaceDiagramTitleMobile spaceDiagramDescriptionMobile" style="display:block;width:100%;height:auto;border:1px solid #40566a;border-radius:12px;background:#091523">
+              <title id="spaceDiagramTitleMobile">Phone layout: layered meeting, group space, Village or Club templates, invitations, and optional rewards</title>
+              <desc id="spaceDiagramDescriptionMobile">A portrait infographic shows BlockMeeting as an illustrative group-space container. DeepMeeting contains shared context, notes and decisions, and files or references. Village and Club are template examples. Invitees decide whether to join. Optional task and token rewards are off by default and demonstrative only.</desc>
+              <rect x="10" y="10" width="440" height="420" rx="18" fill="#0e1d2a" stroke="#72d8ca" stroke-width="2"/>
+              <text x="28" y="37" fill="#c9fff6" font-size="16" font-weight="900" letter-spacing=".5">BLOCKMEETING · GROUP SPACE</text>
+              <text x="432" y="37" fill="#a9c9c8" font-size="10" text-anchor="end">CONTAINER</text>
+              <rect x="24" y="51" width="412" height="142" rx="14" fill="#1b1830" stroke="#a985cf" stroke-width="1.5"/>
+              <text x="40" y="75" fill="#efdfff" font-size="14" font-weight="900" letter-spacing=".5">DEEPMEETING</text>
+              <text x="184" y="75" fill="#c2b4d4" font-size="11">SHARED LAYERS</text>
+              <rect x="40" y="87" width="380" height="25" rx="7" fill="#302647" stroke="#8b70ad"/>
+              <circle cx="56" cy="99.5" r="4" fill="#d5b2ff"/><text x="71" y="104" fill="#f0e7fa" font-size="12">Shared context</text>
+              <rect x="47" y="119" width="366" height="25" rx="7" fill="#263248" stroke="#667e9b"/>
+              <circle cx="63" cy="131.5" r="4" fill="#9fd8e2"/><text x="78" y="136" fill="#e6f0f8" font-size="12">Notes / decisions</text>
+              <rect x="54" y="151" width="352" height="25" rx="7" fill="#1d3940" stroke="#568c88"/>
+              <circle cx="70" cy="163.5" r="4" fill="#9af0dc"/><text x="85" y="168" fill="#e4fff6" font-size="12">Files / references</text>
+              <rect x="24" y="205" width="194" height="84" rx="13" fill="#122633" stroke="#567b8d"/>
+              <text x="40" y="229" fill="#c8eaff" font-size="13" font-weight="900">SPACE TEMPLATES</text>
+              <rect x="38" y="241" width="78" height="32" rx="8" fill="#20394a" stroke="#76b0bc"/>
+              <text x="77" y="262" fill="#e5faff" font-size="12" font-weight="850" text-anchor="middle">Village</text>
+              <rect x="126" y="241" width="78" height="32" rx="8" fill="#2c2342" stroke="#9676b4"/>
+              <text x="165" y="262" fill="#f1e7ff" font-size="12" font-weight="850" text-anchor="middle">Club</text>
+              <rect x="230" y="205" width="206" height="84" rx="13" fill="#11292d" stroke="#4e938d"/>
+              <text x="246" y="229" fill="#c9fff6" font-size="13" font-weight="900">INVITATIONS</text>
+              <text x="246" y="251" fill="#e1f1f1" font-size="11">Invitees choose to join</text>
+              <text x="246" y="270" fill="#a8c9c9" font-size="10">Nothing sent in this demo</text>
+              <rect x="24" y="301" width="412" height="91" rx="13" fill="#292519" stroke="#b6a064" stroke-width="1.5" stroke-dasharray="6 5"/>
+              <text x="40" y="325" fill="#f4e2a8" font-size="12" font-weight="900" letter-spacing=".3">OPTIONAL REWARD LAYER</text>
+              <rect x="40" y="338" width="114" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="97" y="359" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Tasks / points</text>
+              <rect x="162" y="338" width="129" height="32" rx="8" fill="#3a321d" stroke="#a78e4c"/>
+              <text x="226.5" y="359" fill="#f5e8c3" font-size="11" font-weight="800" text-anchor="middle">Token rewards</text>
+              <text x="424" y="359" fill="#c6bb9a" font-size="9" text-anchor="end">OFF BY DEFAULT</text>
+              <text x="230" y="416" fill="#abb9c8" font-size="9" text-anchor="middle">Illustrative arrangement · not a required sequence</text>
+            </svg>
+            <figcaption class="diagram-caption" style="margin:6px 2px 0;color:#aebed0;font-size:8px;line-height:1.4">An illustrative arrangement, not a fixed order. Invites and rewards are not live.</figcaption>
+          </figure>
+          <div class="inapp-choice-list" role="group" aria-label="Choose a space concept">
+            <button class="menu-choice" type="button" data-space-mode="deep"><span class="choice-number" aria-hidden="true">01</span><span class="menu-choice-copy"><strong>DeepMeeting</strong><small>Start a shared, layered workspace for information beyond a direct chat.</small></span><span class="menu-choice-arrow" aria-hidden="true">→</span></button>
+            <button class="menu-choice" type="button" data-space-mode="block"><span class="choice-number" aria-hidden="true">02</span><span class="menu-choice-copy"><strong>BlockMeeting</strong><small>Configure a group space, such as a Village or Club.</small></span><span class="menu-choice-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <div class="inapp-links"><a class="directory-open" href="directory/index.html">Open the Ecosystem Directory <span aria-hidden="true">↗</span></a></div>
+          <p class="prototype-note"><strong>Visual prototype only.</strong> No real login, invitations, storage, or rewards are connected.</p>
+        </section>
+        <section class="inapp-view" id="spaceBuilderView" hidden aria-labelledby="builderTitle">
+          <div class="builder-top"><button class="back-to-menu" id="backToSpaceMenu" type="button">← Back to menu</button><span class="inapp-kicker">CONFIGURE A DEMO</span></div>
+          <div class="builder-heading"><h3 id="builderTitle">Space builder</h3><p id="builderDescription">Choose a template and see a sample configuration. Nothing will be saved.</p></div>
+          <form class="inapp-form" id="spacePreviewForm">
+            <div class="space-fields">
+              <label class="space-field"><span>Space template</span><select id="spaceType"><option value="village">Village</option><option value="club">Club</option></select></label>
+              <label class="space-field"><span>Display name (optional)</span><input id="spaceName" type="text" maxlength="48" autocomplete="off" placeholder="Demo Village"></label>
+              <label class="space-field full"><span>Visibility preset · illustrative only</span><select id="spaceScope"><option value="personal">Personal draft</option><option value="shared">Shared · invite-only concept</option><option value="public">Public showcase concept</option></select></label>
+            </div>
+            <div class="invite-card"><div><strong>Invite participants</strong><small>Preview the consent-aware flow. No contacts are collected and nothing is sent.</small></div><button class="invite-preview-button" id="invitePreviewButton" type="button" aria-expanded="false">Show flow</button></div>
+            <div class="invite-flow" id="inviteFlow" hidden aria-live="polite">1. Configure the space. 2. An invite would be sent only in a connected app. 3. Each person decides whether to join before any shared content is opened.</div>
+            <fieldset class="reward-set"><legend>Optional rewards · demo</legend><label class="reward-option"><input id="rewardTasks" type="checkbox"> Task rewards / points</label><label class="reward-option"><input id="rewardTokens" type="checkbox"> Token rewards</label><p class="reward-note">Both are off by default. These controls only change the preview; no tasks, tokens, or payouts are issued.</p></fieldset>
+            <button class="primary-action" type="submit">Build visual preview</button>
+          </form>
+          <article class="preview-card" id="spacePreview" hidden aria-live="polite"><span class="preview-badge">PREVIEW ONLY · NOT SAVED</span><h4 id="previewName">Demo Village</h4><p id="previewInfo"></p><div class="preview-rewards" id="previewRewards"></div></article>
+        </section>
+      </dialog>
+      <div class="world-heading"><div class="eyebrow">VILLAGE · INTERACTIVE CONCEPT</div><h1>Devtopiaz</h1><p id="worldPrompt">Click the plaza, ZAO balloon, or left-house computer. Maps open inside the computer.</p></div>
+      <div class="scene-caption" id="sceneCaption" aria-live="polite">New interpretation · original artwork preserved</div>
+      <div class="screen-layer" id="screenLayer" hidden>
+          <section class="holo" id="holoPanel" role="dialog" aria-modal="false" aria-labelledby="holoTitle">
+          <header class="holo-head">
+            <div class="holo-title"><span class="screen-icon"><i class="pc-glyph" aria-hidden="true"></i></span><span><h2 id="holoTitle">In-world computer · map workspace</h2><p>Opened from the left-side house · virtual, not a physical device</p></span></div>
+            <span class="concept-label">Concept interface · provisional</span>
+            <button class="space-switch" id="enterDigitalSpace" type="button" aria-haspopup="dialog">Enter first-person space</button>
+            <button class="close-btn" id="closeHolo" type="button" aria-label="Close map workspace">×</button>
+          </header>
+          <div class="holo-subhead"><span>Two distinct maps can remain visible together.</span><span class="provisional">MAP CONTENTS ARE PROVISIONAL</span></div>
+          <div class="holo-grid">
+            <aside class="rail">
+              <span class="section-label">Maps inside the computer</span>
+              <button class="map-choice selected" data-select="shared" type="button"><strong>House A · Shared map</strong><small>General shared view · provisional details</small></button>
+              <button class="map-choice" data-select="personal" type="button"><strong>House B · Person-specific map</strong><small>Individual view · provisional details</small></button>
+              <div class="rail-note">Select either map here. Both remain inside the computer and can be adjusted independently.</div>
+            </aside>
+            <div class="maps">
+              <section class="map-card shared selected" id="mapShared" aria-label="Shared map layer">
+                <div class="map-head"><div><h3>Map A · Shared</h3><p>Generic shared layers</p></div><span class="layer-tag">VISIBLE · PROVISIONAL</span></div>
+                <div class="generic-layers"><div class="generic-layer">Shared layer 1</div><div class="generic-layer">Shared layer 2</div><div class="generic-layer">Shared layer 3</div></div>
+                <label class="opacity-row">Opacity <input type="range" min="20" max="100" value="88" data-opacity="shared"><output>88%</output><span class="visibility"><input type="checkbox" checked data-visible="shared"> show</span></label>
+              </section>
+              <section class="map-card personal" id="mapPersonal" aria-label="Person-specific map layer">
+                <div class="map-head"><div><h3>Map B · Person-specific</h3><p>Separate individual view</p></div><span class="layer-tag">VISIBLE · PROVISIONAL</span></div>
+                <div class="generic-layers"><div class="generic-layer">Personal layer 1</div><div class="generic-layer">Personal layer 2</div><div class="generic-layer">Personal layer 3</div></div>
+                <label class="opacity-row">Opacity <input type="range" min="20" max="100" value="58" data-opacity="personal"><output>58%</output><span class="visibility"><input type="checkbox" checked data-visible="personal"> show</span></label>
+              </section>
+            </div>
+          </div>
+          <footer class="holo-foot"><span>Both map layers stay inside the computer; the village artwork remains unchanged.</span><button id="doneHolo" type="button">Return to village</button></footer>
+        </section>
+        <section class="digital-space" id="digitalSpace" hidden role="dialog" aria-modal="false" aria-labelledby="digitalTitle">
+          <header class="digital-head">
+            <div class="digital-title"><span class="eyebrow">FIRST-PERSON VIEW · YOUR SPACE</span><h2 id="digitalTitle">Digital space</h2><p>A 3D-style room where screens, devices, and workspaces share one view.</p></div>
+            <div class="space-actions"><button class="space-action" id="backToMaps" type="button">Map view</button><button class="space-action primary" id="leaveDigitalSpace" type="button">Return to village</button></div>
+          </header>
+          <div class="digital-status"><span>PERSONAL SPACE · VISUAL CONCEPT</span><span>No live TV, radio, internet feeds, telemetry, or hardware are connected.</span></div>
+          <div class="digital-content">
+            <div class="fpv-room" role="group" aria-label="First-person digital room concept with screens, a notebook, a mini-drone, gadgets, and circuit paths">
+              <div class="room-back" aria-hidden="true"></div><div class="room-left" aria-hidden="true"></div><div class="room-right" aria-hidden="true"></div><div class="room-floor" aria-hidden="true"></div>
+              <svg class="circuit-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path d="M40 210H150V125H330V85H490M960 210H830V120H680V88H510M100 390H260V330H410V410H520M920 395H785V335H640V410H520"/><path d="M160 190V260H285M840 190V260H715M335 105V150M665 105V150"/></svg>
+              <article class="digital-screen screen-tv" aria-label="Television surface placeholder">
+                <div class="screen-label"><span>Television</span><span>01</span></div><div class="tv-preview"><div class="tv-image" aria-hidden="true"></div><div class="tv-copy"><strong>Common channels</strong><small>Broadcast panel · placeholder</small></div></div><div class="channel-slots" aria-hidden="true"><i></i><i></i><i></i><small>NO SOURCE</small></div>
+              </article>
+              <article class="digital-screen screen-radio" aria-label="Radio stations surface placeholder">
+                <div class="screen-label"><span>Radio</span><span>FM · AM</span></div><div class="radio-wave" aria-hidden="true"><i style="--bar:8px"></i><i style="--bar:17px"></i><i style="--bar:12px"></i><i style="--bar:21px"></i><i style="--bar:10px"></i><i style="--bar:16px"></i><i style="--bar:7px"></i><i style="--bar:19px"></i><i style="--bar:11px"></i><i style="--bar:15px"></i></div><div class="radio-copy">Radio stations</div><small>Station slots · not connected</small>
+              </article>
+              <article class="digital-screen screen-internet" aria-label="Internet information surface placeholder">
+                <div class="screen-label"><span>Internet · information</span><span>03</span></div><div class="browser-bar">Search / news / reference</div><div class="info-tabs"><span>Search</span><span>News</span><span>Info</span></div><small>Feed surfaces · placeholders</small>
+              </article>
+              <article class="digital-screen screen-monitor" aria-label="Device monitoring surface placeholder">
+                <div class="screen-label"><span>Monitoring</span><span>04</span></div><div class="monitor-list"><div class="monitor-row"><span>Mini-drone link</span><b>—</b></div><div class="monitor-row"><span>Sensors</span><b>—</b></div><div class="monitor-row"><span>Network</span><b>—</b></div></div><small>No telemetry connected</small>
+              </article>
+              <div class="gadget-hub" role="img" aria-label="Gadget hub placeholder">DEVICE<br>HUB</div>
+              <div class="mini-drone" role="img" aria-label="Mini-drone placeholder"><span class="drone-arm"></span><span class="drone-body"></span><i class="drone-light"></i></div>
+              <div class="desk" aria-hidden="true"></div>
+              <div class="notebook" aria-label="Virtual notebook computer with management and multiple workspace panels">
+                <div class="notebook-display"><div class="notebook-topline"><span>YOUR NOTEBOOK</span><span>SPACE CONSOLE</span></div><div class="notebook-apps"><div class="notebook-app"><strong>MANAGEMENT</strong><small>Plan · organize · control</small></div><div class="notebook-app"><strong>WORKSPACES</strong><small>Switch without physical distance</small><div class="workspace-chips"><span>A</span><span>B</span><span>C</span></div></div></div></div><div class="notebook-base" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="surface-strip" aria-label="Illustrated surfaces"><span>TV · common broadcasts</span><span>Radio · station slots</span><span>Internet · information</span><span>Monitoring · devices</span><span>Management · controls</span><span>Multiple workspaces</span></div>
+            <p class="space-note">The room illustrates moving everyday surfaces into one digital environment. Every screen, device, feed, and status here is a placeholder; no external service or real hardware is linked.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span class="tagline">Devtopiaz — Developing the pseudo-utopia.</span><span class="signature">Dvl's Mojo — Copyright © 2026 | dvlsmojo@gmail.com</span></footer>
+  </div>
+
+  <dialog class="journey-guide" id="gamerpriseGuide" aria-modal="true" aria-labelledby="journeyTitle" aria-describedby="journeyIntro">
+    <header class="journey-head">
+      <div>
+        <p class="journey-eyebrow">GamerPrise · six-stage journey</p>
+        <h2 id="journeyTitle" tabindex="-1">From game player to founder</h2>
+        <p class="journey-intro" id="journeyIntro">Follow the connected route from Stop 1 at the lower-left entrance to Stop 6 near the upper-center bridge. Each numbered card names its stage and map position.</p>
+        <p class="journey-mobile-cue">On a phone, scroll the stage list to reach Stops 5 and 6.</p>
+      </div>
+      <button class="journey-close" id="closeJourneyGuide" type="button" aria-label="Close the GamerPrise journey guide">Close</button>
+    </header>
+    <div class="journey-body" id="journeyBody">
+      <ol class="journey-stages" aria-label="The six GamerPrise stages in map order">
+        <li class="journey-stage" data-stage="1">
+          <span class="journey-stage-number" aria-hidden="true">01</span><div class="journey-stage-copy"><h3 tabindex="-1">Onboard game players</h3><p>Choose a passion project and begin the journey.</p><p class="journey-location"><strong>Map stop 1:</strong> lower-left / southwest entrance.</p><button class="locate-stop" type="button" data-locate-stop="1">Locate Stop 1 on the map</button></div>
+        </li>
+        <li class="journey-stage" data-stage="2">
+          <span class="journey-stage-number" aria-hidden="true">02</span><div class="journey-stage-copy"><h3 tabindex="-1">Build skills with no-code / low-code tools</h3><p>Learn by making and improving a project.</p><p class="journey-location"><strong>Map stop 2:</strong> tool marker on the left side of the route.</p><button class="locate-stop" type="button" data-locate-stop="2">Locate Stop 2 on the map</button></div>
+        </li>
+        <li class="journey-stage" data-stage="3">
+          <span class="journey-stage-number" aria-hidden="true">03</span><div class="journey-stage-copy"><h3 tabindex="-1">Build digital assets</h3><p>Create useful project content that is sustainable, smart, secure, and engaging.</p><p class="journey-location"><strong>Map stop 3:</strong> tablet / asset marker near the lower center.</p><button class="locate-stop" type="button" data-locate-stop="3">Locate Stop 3 on the map</button></div>
+        </li>
+        <li class="journey-stage" data-stage="4">
+          <span class="journey-stage-number" aria-hidden="true">04</span><div class="journey-stage-copy"><h3 tabindex="-1">Find the audience</h3><p>Recruit supportive audiences, gather feedback, and build traction.</p><p class="journey-location"><strong>Map stop 4:</strong> above the fountain at the plaza's upper edge.</p><button class="locate-stop" type="button" data-locate-stop="4">Locate Stop 4 on the map</button></div>
+        </li>
+        <li class="journey-stage" data-stage="5">
+          <span class="journey-stage-number" aria-hidden="true">05</span><div class="journey-stage-copy"><h3 tabindex="-1">Assess progress</h3><p>Evaluate results and compare progress.</p><p class="journey-location"><strong>Map stop 5:</strong> chart marker at the lower-right plaza edge.</p><button class="locate-stop" type="button" data-locate-stop="5">Locate Stop 5 on the map</button></div>
+        </li>
+        <li class="journey-stage" data-stage="6">
+          <span class="journey-stage-number" aria-hidden="true">06</span><div class="journey-stage-copy"><h3 tabindex="-1">Empower the founder</h3><p>Connect founder support to wider startup opportunities.</p><p class="journey-location"><strong>Map stop 6:</strong> upper-center crossing near the bridge.</p><button class="locate-stop" type="button" data-locate-stop="6">Locate Stop 6 on the map</button></div>
+        </li>
+      </ol>
+    </div>
+    <footer class="journey-foot">
+      <p>Roadmap guide only; these stops are not live missions or connected rewards.</p>
+      <a href="https://github.com/innov8tor3/project-engine" aria-label="Open Peter's Project Engine repository on GitHub">Peter's Project Engine on GitHub ↗</a>
+    </footer>
+  </dialog>
+  <p class="sr-only" id="journeyMapStatus" role="status" aria-live="polite"></p>
+  <script>
+    (()=>{
+      const screen=document.getElementById('screenLayer');
+      const pc=document.getElementById('pcMarker');
+      const mapPanel=document.getElementById('holoPanel');
+      const digital=document.getElementById('digitalSpace');
+      const worldArt=document.getElementById('worldArt');
+      const workspace=document.querySelector('.workspace');
+      const originalScene=document.getElementById('originalVillage');
+      const alternateScene=document.getElementById('alternateVillage');
+      const sceneCaption=document.getElementById('sceneCaption');
+      const worldPrompt=document.getElementById('worldPrompt');
+      const sceneButtons=document.querySelectorAll('[data-scene-toggle]');
+      const setScene=key=>{
+        const isAlternate=key==='alternate';
+        originalScene.hidden=isAlternate;alternateScene.hidden=!isAlternate;
+        worldArt.dataset.scene=isAlternate?'alternate':'original';
+        workspace.style.setProperty('--scene-backdrop',`url("${isAlternate?'assets/village-alternate.jpg':'casa-exata.jpg'}")`);
+        sceneCaption.textContent=isAlternate?'New interpretation · original artwork preserved':'Original village artwork · unchanged';
+        worldPrompt.textContent=isAlternate?'Click the plaza, ZAO balloon, or left-house computer. Maps open inside the computer.':'Original village artwork · unchanged. Open the house computer to view the maps.';
+        sceneButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.sceneToggle===key)));
+      };
+      sceneButtons.forEach(button=>button.addEventListener('click',()=>setScene(button.dataset.sceneToggle)));
+      setScene('alternate');
+      const shell=document.querySelector('.shell');
+      const fullscreenButton=document.getElementById('fullscreenButton');
+      const syncFullscreen=()=>{
+        const active=document.fullscreenElement===shell;
+        fullscreenButton.textContent=active?'Exit full screen':'Full screen';
+        fullscreenButton.setAttribute('aria-pressed',String(active));
+      };
+      fullscreenButton.addEventListener('click',async()=>{
+        try{
+          if(document.fullscreenElement) await document.exitFullscreen();
+          else if(shell.requestFullscreen) await shell.requestFullscreen();
+          else fullscreenButton.title='Full screen is not available in this browser.';
+        }catch(error){fullscreenButton.title='Full screen could not be started: '+error.message;}
+        syncFullscreen();
+      });
+      document.addEventListener('fullscreenchange',syncFullscreen);
+      const show=()=>{screen.hidden=false;mapPanel.hidden=false;digital.hidden=true;pc.setAttribute('aria-expanded','true');document.getElementById('closeHolo').focus({preventScroll:true})};
+      const openDigitalSpace=()=>{screen.hidden=false;mapPanel.hidden=true;digital.hidden=false;pc.setAttribute('aria-expanded','true');document.getElementById('backToMaps').focus({preventScroll:true})};
+      const backToMaps=()=>{digital.hidden=true;mapPanel.hidden=false;document.getElementById('enterDigitalSpace').focus({preventScroll:true})};
+      const hide=()=>{screen.hidden=true;mapPanel.hidden=false;digital.hidden=true;pc.setAttribute('aria-expanded','false');pc.focus({preventScroll:true})};
+      const selectMap=(key)=>{
+        show();
+        document.querySelectorAll('[data-select]').forEach(el=>el.classList.toggle('selected',el.dataset.select===key));
+        document.querySelectorAll('.map-card').forEach(el=>el.classList.toggle('selected',el.id===(key==='shared'?'mapShared':'mapPersonal')));
+        document.querySelectorAll('.map-hotspots path').forEach(el=>el.classList.toggle('focused',el.dataset.map===key));
+        document.querySelectorAll('.world-map-layer').forEach(el=>el.classList.toggle('focused',el.id===(key==='shared'?'worldLayerShared':'worldLayerPersonal')));
+      };
+      pc.addEventListener('click',show);
+      document.getElementById('houseHotspot').addEventListener('click',show);
+      document.querySelectorAll('[data-place]').forEach(el=>el.addEventListener('click',()=>{
+        sceneCaption.textContent=el.dataset.place==='plaza'?'Village plaza · clickable scene placeholder':'ZAO balloon · clickable scene landmark';
+      }));
+      document.getElementById('closeHolo').addEventListener('click',hide);
+      document.getElementById('doneHolo').addEventListener('click',hide);
+      document.getElementById('enterDigitalSpace').addEventListener('click',openDigitalSpace);
+      document.getElementById('backToMaps').addEventListener('click',backToMaps);
+      document.getElementById('leaveDigitalSpace').addEventListener('click',hide);
+      document.querySelectorAll('[data-select]').forEach(el=>el.addEventListener('click',()=>selectMap(el.dataset.select)));
+      document.querySelectorAll('.map-hotspots path').forEach(el=>{
+        el.addEventListener('click',()=>selectMap(el.dataset.map));
+        el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMap(el.dataset.map)}});
+      });
+      document.querySelectorAll('[data-opacity]').forEach(input=>input.addEventListener('input',()=>{
+        const key=input.dataset.opacity;
+        const card=document.getElementById(key==='shared'?'mapShared':'mapPersonal');
+        const plane=document.getElementById(key==='shared'?'worldLayerShared':'worldLayerPersonal');
+        const alpha=String(Number(input.value)/100);
+        card.style.opacity=alpha;plane.style.opacity=alpha;
+        const output=input.parentElement.querySelector('output');output.value=input.value+'%';output.textContent=input.value+'%';
+      }));
+      document.querySelectorAll('[data-visible]').forEach(input=>input.addEventListener('change',()=>{
+        const key=input.dataset.visible;
+        const card=document.getElementById(key==='shared'?'mapShared':'mapPersonal');
+        const plane=document.getElementById(key==='shared'?'worldLayerShared':'worldLayerPersonal');
+        const range=document.querySelector(`[data-opacity="${key}"]`);
+        card.classList.toggle('layer-off',!input.checked);plane.classList.toggle('off',!input.checked);range.disabled=!input.checked;
+      }));
+      document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!screen.hidden)hide()});
+      document.querySelectorAll('[data-opacity]').forEach(input=>{
+        const card=document.getElementById(input.dataset.opacity==='shared'?'mapShared':'mapPersonal');
+        const plane=document.getElementById(input.dataset.opacity==='shared'?'worldLayerShared':'worldLayerPersonal');
+        const alpha=String(Number(input.value)/100);card.style.opacity=alpha;plane.style.opacity=alpha;
+      });
+      const inAppDialog=document.getElementById('inAppDialog');
+      const inAppMenuButton=document.getElementById('inAppMenuButton');
+      const menuView=document.getElementById('inAppMenuView');
+      const builderView=document.getElementById('spaceBuilderView');
+      const spaceForm=document.getElementById('spacePreviewForm');
+      const inviteFlow=document.getElementById('inviteFlow');
+      const previewCard=document.getElementById('spacePreview');
+      let activeSpaceMode='deep';
+      const resetInApp=()=>{
+        spaceForm.reset();menuView.hidden=false;builderView.hidden=true;inviteFlow.hidden=true;previewCard.hidden=true;
+        document.getElementById('invitePreviewButton').setAttribute('aria-expanded','false');
+        document.getElementById('invitePreviewButton').textContent='Show flow';
+        inAppMenuButton.setAttribute('aria-expanded','false');
+      };
+      inAppMenuButton.addEventListener('click',()=>{
+        if(!inAppDialog.open){
+          resetInApp();
+          if(typeof inAppDialog.showModal==='function')inAppDialog.showModal();else inAppDialog.setAttribute('open','');
+          inAppMenuButton.setAttribute('aria-expanded','true');
+          document.querySelector('[data-space-mode="deep"]').focus({preventScroll:true});
+        }
+      });
+      const closeInApp=()=>{if(inAppDialog.open){resetInApp();if(typeof inAppDialog.close==='function')inAppDialog.close();else{inAppDialog.removeAttribute('open');inAppMenuButton.focus({preventScroll:true})}}};
+      document.getElementById('closeInApp').addEventListener('click',closeInApp);
+      inAppDialog.addEventListener('cancel',resetInApp);
+      inAppDialog.addEventListener('close',()=>{resetInApp();inAppMenuButton.focus({preventScroll:true})});
+      inAppDialog.addEventListener('click',event=>{if(event.target===inAppDialog)closeInApp()});
+      document.querySelectorAll('[data-space-mode]').forEach(button=>button.addEventListener('click',()=>{
+        activeSpaceMode=button.dataset.spaceMode;
+        menuView.hidden=true;builderView.hidden=false;inviteFlow.hidden=true;previewCard.hidden=true;spaceForm.reset();
+        const isBlock=activeSpaceMode==='block';
+        document.getElementById('builderTitle').textContent=isBlock?'BlockMeeting · group space':'DeepMeeting · layered workspace';
+        document.getElementById('builderDescription').textContent=isBlock?'Configure a group space such as a Village or Club. Visibility stays illustrative here.':'Explore a shared, layered workspace for information beyond a direct chat. Choose a sample template.';
+        document.getElementById('spaceType').value=isBlock?'club':'village';
+        document.getElementById('spaceType').focus({preventScroll:true});
+      }));
+      document.getElementById('backToSpaceMenu').addEventListener('click',()=>{
+        builderView.hidden=true;menuView.hidden=false;inviteFlow.hidden=true;previewCard.hidden=true;
+        document.querySelector(`[data-space-mode="${activeSpaceMode}"]`).focus({preventScroll:true});
+      });
+      document.getElementById('invitePreviewButton').addEventListener('click',event=>{
+        inviteFlow.hidden=!inviteFlow.hidden;
+        event.currentTarget.setAttribute('aria-expanded',String(!inviteFlow.hidden));
+        event.currentTarget.textContent=inviteFlow.hidden?'Show flow':'Hide flow';
+      });
+      spaceForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        const typeSelect=document.getElementById('spaceType');
+        const typeLabel=typeSelect.options[typeSelect.selectedIndex].text;
+        const typedName=document.getElementById('spaceName').value.trim();
+        const name=typedName||`Demo ${typeLabel}`;
+        const scopeSelect=document.getElementById('spaceScope');
+        const scopeLabel=scopeSelect.options[scopeSelect.selectedIndex].text;
+        const modeLabel=activeSpaceMode==='block'?'BlockMeeting':'DeepMeeting';
+        const rewards=[];
+        if(document.getElementById('rewardTasks').checked)rewards.push('task rewards / points');
+        if(document.getElementById('rewardTokens').checked)rewards.push('token rewards');
+        document.getElementById('previewName').textContent=name;
+        document.getElementById('previewInfo').textContent=`${modeLabel} · ${typeLabel} · ${scopeLabel}. Invitation, access, and saving are not connected.`;
+        document.getElementById('previewRewards').textContent=rewards.length?`Selected for display only: ${rewards.join(' + ')}.`:'No reward options selected.';
+        previewCard.hidden=false;
+        previewCard.scrollIntoView({block:'nearest'});
+      });
+    })();
+  </script>
+
+  <script>
+    (()=>{
+      const dialog=document.getElementById('gamerpriseGuide');
+      const peter=document.getElementById('peterNpcLink');
+      const world=document.getElementById('worldArt');
+      const title=document.getElementById('journeyTitle');
+      const status=document.getElementById('journeyMapStatus');
+      const stages=[...document.querySelectorAll('.journey-stage')];
+      let lastInvoker=peter;
+      let focusAfterClose=null;
+      let pulseTimer;
+      const stageNames={
+        1:'Onboard game players · lower-left / southwest entrance',
+        2:'Build skills with no-code / low-code tools · tool marker on the left route',
+        3:'Build digital assets · tablet marker near the lower center',
+        4:'Find the audience · upper edge of the plaza',
+        5:'Assess progress · chart marker at the lower-right plaza edge',
+        6:'Empower the founder · upper-center crossing near the bridge'
+      };
+      function openGuide(invoker,stop){
+        lastInvoker=invoker||peter;
+        stages.forEach(item=>item.classList.toggle('is-selected',Number(item.dataset.stage)===Number(stop)));
+        if(!dialog.open)dialog.showModal();
+        const target=stop?document.querySelector(`.journey-stage[data-stage="${stop}"] h3`):title;
+        requestAnimationFrame(()=>target?.focus({preventScroll:false}));
+      }
+      peter.addEventListener('click',()=>openGuide(peter));
+      document.querySelectorAll('.map-stop').forEach(marker=>marker.addEventListener('click',()=>openGuide(marker,Number(marker.dataset.stop))));
+      document.getElementById('closeJourneyGuide').addEventListener('click',()=>dialog.close());
+      document.querySelectorAll('[data-locate-stop]').forEach(button=>button.addEventListener('click',()=>{
+        const stop=Number(button.dataset.locateStop);
+        const marker=document.querySelector(`.map-stop[data-stop="${stop}"]`);
+        if(!marker)return;
+        world.dataset.journeyStop=String(stop);
+        document.querySelectorAll('.map-stop.is-target').forEach(item=>item.classList.remove('is-target'));
+        marker.classList.add('is-target');
+        clearTimeout(pulseTimer);
+        pulseTimer=setTimeout(()=>marker.classList.remove('is-target'),3600);
+        status.textContent=`Highlighted map stop ${stop} of 6: ${stageNames[stop]}.`;
+        focusAfterClose=marker;
+        dialog.close();
+      }));
+      dialog.addEventListener('close',()=>{
+        const target=focusAfterClose||lastInvoker;
+        focusAfterClose=null;
+        if(target?.isConnected)requestAnimationFrame(()=>target.focus({preventScroll:true}));
+      });
+      dialog.addEventListener('cancel',()=>{focusAfterClose=null;});
+    })();
+  </script>
+
+</body>
+</html>
