@@ -48,6 +48,8 @@
     .scene-hotspot:focus-visible{outline:2px solid #eef5ff;outline-offset:2px}
     .scene-hotspot:hover::after,.scene-hotspot:focus-visible::after{content:attr(data-label);position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);padding:3px 6px;border:1px solid #758496;border-radius:5px;background:#08131def;color:#edf4ff;font-size:8px;font-weight:800;white-space:nowrap}
     .scene-hotspot.house{left:0%;top:56%;width:31%;height:39%}.scene-hotspot.plaza{left:36%;top:57%;width:26%;height:26%}.scene-hotspot.balloon{left:65%;top:0;width:13%;height:32%}
+    .bed-entry{position:absolute;z-index:8;left:23.5%;top:65%;width:5%;height:8%;display:block;padding:0;border:0;border-radius:4px;background:transparent;color:transparent;cursor:pointer}
+    .bed-entry:focus-visible{outline:2px solid #d8fff9;outline-offset:2px}
     .scene-hotspot.plaza:hover::after,.scene-hotspot.plaza:focus-visible::after{top:auto;bottom:calc(100% + 4px)}
 
     .world-heading{position:absolute;z-index:1;left:18px;top:16px;max-width:360px;pointer-events:none}.world-heading .eyebrow{font-size:8px;color:#a9d7d1;letter-spacing:.15em;text-transform:uppercase;font-weight:900}.world-heading h1{font-size:clamp(18px,2.4vw,27px);line-height:1.04;margin:6px 0 4px;letter-spacing:-.04em}.world-heading p{font-size:10px;color:#c0d2d0;margin:0;max-width:360px}
@@ -164,6 +166,7 @@
         <button class="scene-hotspot house" id="houseHotspot" type="button" data-label="LEFT HOUSE · MAPS" aria-label="Open the maps on the computer in the left-side house" title="Open the computer and maps in the left-side house"></button>
         <button class="scene-hotspot plaza" id="plazaHotspot" type="button" data-place="plaza" data-label="PLAZA" aria-label="Village plaza and bonfire: show the scene hotspot" title="Village plaza"></button>
         <button class="scene-hotspot balloon" id="balloonHotspot" type="button" data-place="balloon" data-label="ZAO BALLOON" aria-label="ZAO balloon: show the scene hotspot" title="ZAO balloon"></button>
+        <button class="bed-entry" id="bedEntry" type="button" aria-label="Open the digital room from the bed" aria-haspopup="dialog" aria-controls="digitalSpace" aria-expanded="false"></button>
         <button class="pc-hotspot" id="pcMarker" type="button" aria-label="Open the in-world computer and maps in the left-side house" aria-expanded="false" title="Open the maps on the house computer"><i class="pc-glyph" aria-hidden="true"></i><span>House computer · maps</span></button>
         <button class="peter-npc" id="peterNpcLink" type="button" aria-haspopup="dialog" aria-controls="gamerpriseGuide" aria-label="Peter, next to BlockMeeting. Open the six-stage GamerPrise journey guide" title="Open the GamerPrise journey guide"><span class="peter-npc-label" aria-hidden="true">Peter · journey guide</span></button>
         <button class="map-stop" type="button" data-stop="1" style="left:29%;top:43.6%" aria-label="GamerPrise stop 1 of 6 — Onboard game players — route near BlockMeeting. Open the journey guide"></button>
@@ -293,7 +296,6 @@
           <header class="holo-head">
             <div class="holo-title"><span class="screen-icon"><i class="pc-glyph" aria-hidden="true"></i></span><span><h2 id="holoTitle">In-world computer · map workspace</h2><p>Opened from the left-side house · virtual, not a physical device</p></span></div>
             <span class="concept-label">Concept interface · provisional</span>
-            <button class="space-switch" id="enterDigitalSpace" type="button" aria-haspopup="dialog">Enter first-person space</button>
             <button class="close-btn" id="closeHolo" type="button" aria-label="Close map workspace">×</button>
           </header>
           <div class="holo-subhead"><span>Two distinct maps can remain visible together.</span><span class="provisional">MAP CONTENTS ARE PROVISIONAL</span></div>
@@ -399,6 +401,7 @@
     (()=>{
       const screen=document.getElementById('screenLayer');
       const pc=document.getElementById('pcMarker');
+      const bedEntry=document.getElementById('bedEntry');
       const mapPanel=document.getElementById('holoPanel');
       const digital=document.getElementById('digitalSpace');
       const sceneCaption=document.getElementById('sceneCaption');
@@ -418,10 +421,11 @@
         syncFullscreen();
       });
       document.addEventListener('fullscreenchange',syncFullscreen);
-      const show=()=>{screen.hidden=false;mapPanel.hidden=false;digital.hidden=true;pc.setAttribute('aria-expanded','true');document.getElementById('closeHolo').focus({preventScroll:true})};
-      const openDigitalSpace=()=>{screen.hidden=false;mapPanel.hidden=true;digital.hidden=false;pc.setAttribute('aria-expanded','true');document.getElementById('backToMaps').focus({preventScroll:true})};
-      const backToMaps=()=>{digital.hidden=true;mapPanel.hidden=false;document.getElementById('enterDigitalSpace').focus({preventScroll:true})};
-      const hide=()=>{screen.hidden=true;mapPanel.hidden=false;digital.hidden=true;pc.setAttribute('aria-expanded','false');pc.focus({preventScroll:true})};
+      let screenInvoker=pc;
+      const show=(invoker=pc)=>{screenInvoker=invoker;screen.hidden=false;mapPanel.hidden=false;digital.hidden=true;pc.setAttribute('aria-expanded','true');bedEntry.setAttribute('aria-expanded','false');document.getElementById('closeHolo').focus({preventScroll:true})};
+      const openDigitalSpace=()=>{screenInvoker=bedEntry;screen.hidden=false;mapPanel.hidden=true;digital.hidden=false;pc.setAttribute('aria-expanded','true');bedEntry.setAttribute('aria-expanded','true');document.getElementById('backToMaps').focus({preventScroll:true})};
+      const backToMaps=()=>{digital.hidden=true;mapPanel.hidden=false;bedEntry.setAttribute('aria-expanded','false');document.getElementById('closeHolo').focus({preventScroll:true})};
+      const hide=()=>{screen.hidden=true;mapPanel.hidden=false;digital.hidden=true;pc.setAttribute('aria-expanded','false');bedEntry.setAttribute('aria-expanded','false');screenInvoker.focus({preventScroll:true})};
       const selectMap=(key)=>{
         show();
         document.querySelectorAll('[data-select]').forEach(el=>el.classList.toggle('selected',el.dataset.select===key));
@@ -429,14 +433,14 @@
         document.querySelectorAll('.map-hotspots path').forEach(el=>el.classList.toggle('focused',el.dataset.map===key));
         document.querySelectorAll('.world-map-layer').forEach(el=>el.classList.toggle('focused',el.id===(key==='shared'?'worldLayerShared':'worldLayerPersonal')));
       };
-      pc.addEventListener('click',show);
-      document.getElementById('houseHotspot').addEventListener('click',show);
+      pc.addEventListener('click',()=>show(pc));
+      document.getElementById('houseHotspot').addEventListener('click',event=>show(event.currentTarget));
+      bedEntry.addEventListener('click',openDigitalSpace);
       document.querySelectorAll('[data-place]').forEach(el=>el.addEventListener('click',()=>{
         sceneCaption.textContent=el.dataset.place==='plaza'?'Village plaza · clickable scene placeholder':'ZAO balloon · clickable scene landmark';
       }));
       document.getElementById('closeHolo').addEventListener('click',hide);
       document.getElementById('doneHolo').addEventListener('click',hide);
-      document.getElementById('enterDigitalSpace').addEventListener('click',openDigitalSpace);
       document.getElementById('backToMaps').addEventListener('click',backToMaps);
       document.getElementById('leaveDigitalSpace').addEventListener('click',hide);
       document.querySelectorAll('[data-select]').forEach(el=>el.addEventListener('click',()=>selectMap(el.dataset.select)));
