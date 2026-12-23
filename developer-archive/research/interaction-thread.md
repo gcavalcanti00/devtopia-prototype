@@ -6,7 +6,7 @@
 
 ### The existing Git site
 
-The active [Devtopia / Devtopiaz site](https://gcavalcanti00.github.io/devtopia-prototype/) is the project base. Its current [`index.html`](../../index.html) implements local interface responses:
+The active [Devtopia / Devtopiaz site](https://gcavalcanti00.github.io/devtopia-prototype/) is the project base. Its current [`index.html`](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/index.html) implements local interface responses:
 
 - Clicking the house opens the in-world computer and selectable shared/person-specific map views.
 - Clicking the plaza or ZAO balloon changes the scene caption; those hotspots do not send a message or execute a command.

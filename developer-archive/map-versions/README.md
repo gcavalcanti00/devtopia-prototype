@@ -1,6 +1,6 @@
 # Devtopia map-version archive
 
-This is the visual-review and rollback archive for the village map. The [development index](../README.md) explains how these assets and the runtime history fit into the continuing Devtopia project. No public version selector links to this archive; the active page remains at the repository root.
+This is the visual-review and rollback archive for the village map. The [development index](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/developer-archive/README.md) explains how these assets and the runtime history fit into the continuing Devtopia project. No public version selector links to this archive; the active page remains at the repository root.
 
 ## Artwork lineage
 

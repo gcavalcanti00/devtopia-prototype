@@ -5,9 +5,9 @@ This folder is the continuity map for the existing Devtopia project. The live si
 ## Active project
 
 - **Live village:** [Devtopiaz / Devtopia prototype](https://gcavalcanti00.github.io/devtopia-prototype/)
-- **Active runtime:** [`index.html`](../index.html)
-- **Current visual baseline:** [`village-integrated-scene-review-v12-blockmeeting-video-reference.png`](../assets/village-integrated-scene-review-v12-blockmeeting-video-reference.png)
-- **Connected pages:** [Ecosystem Directory](../directory/index.html), [Station](../station/index.html), and the [Portable Workspace v03r01 preview](../station/portable-workspace-v03r01/README.md)
+- **Active runtime:** [`index.html`](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/index.html)
+- **Current visual baseline:** [`village-integrated-scene-review-v12-blockmeeting-video-reference.png`](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/assets/village-integrated-scene-review-v12-blockmeeting-video-reference.png)
+- **Connected pages:** [Ecosystem Directory](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/directory/index.html), [Station](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/station/index.html), and the [Portable Workspace v03r01 preview](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/station/portable-workspace-v03r01/README.md)
 - **Current lineage point:** commit [`6a79d71`](https://github.com/gcavalcanti00/devtopia-prototype/commit/6a79d71), which added ZAO Studios to the existing village map.
 
 The root page is the continuing project surface. Its house computer, shared/person-specific map views, digital-room preview, scene hotspots, and Peter's journey guide belong to this same evolving experience.
@@ -29,15 +29,15 @@ The complete sequence, including intermediate commits, remains available in the 
 
 ## Visual and prototype archive
 
-- **Map-art lineage and rollback files:** [`map-versions/README.md`](map-versions/README.md)
-- **Exact pre-cleanup v04 runtime snapshot:** [`map-versions/v04-before-ui-cleanup/index.html.txt`](map-versions/v04-before-ui-cleanup/index.html.txt)
-- **Earlier portable-workspace preview:** [`station/portable-workspace-v03r01/`](../station/portable-workspace-v03r01/)
+- **Map-art lineage and rollback files:** [`map-versions/README.md`](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/developer-archive/map-versions/README.md)
+- **Exact pre-cleanup v04 runtime snapshot:** [`map-versions/v04-before-ui-cleanup/index.html.txt`](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/developer-archive/map-versions/v04-before-ui-cleanup/index.html.txt)
+- **Earlier portable-workspace preview:** [`station/portable-workspace-v03r01/`](https://github.com/gcavalcanti00/devtopia-prototype/tree/main/station/portable-workspace-v03r01)
 
 The versioned visual reviews are preserved in their original filenames so existing links and rollback references stay intact. The archived v04 HTML is a snapshot; later runtime history is represented by Git commits.
 
 ## Cross-context research note
 
-[`research/interaction-thread.md`](research/interaction-thread.md) records the current, provisional comparison between the site's verified interactions, Telegram posts 13 and 66, and the user-supplied *Enter the Matrix* screenshot. It separates what the repository demonstrates from what remains an idea or unavailable source.
+[`research/interaction-thread.md`](https://github.com/gcavalcanti00/devtopia-prototype/blob/main/developer-archive/research/interaction-thread.md) records the current, provisional comparison between the site's verified interactions, Telegram posts 13 and 66, and the user-supplied *Enter the Matrix* screenshot. It separates what the repository demonstrates from what remains an idea or unavailable source.
 
 ## Continuity rules for future work
 
